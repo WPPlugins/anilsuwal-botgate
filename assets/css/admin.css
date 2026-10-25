@@ -1,0 +1,647 @@
+/**
+ * BotGate admin styles.
+ * Design tokens follow section 2.2 of the build specification.
+ */
+
+.botgate-wrap {
+	--bg-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--bg-mono: ui-monospace, Menlo, Consolas, monospace;
+	--bg-accent: #2271b1;
+	--bg-accent-hover: #135e96;
+	--bg-accent-soft: #f0f6fc;
+	--bg-text: #1d2327;
+	--bg-muted: #50575e;
+	--bg-page: #f0f0f1;
+	--bg-card: #fff;
+	--bg-border: #dcdcde;
+	--bg-radius: 8px;
+	--bg-code-bg: #1d2327;
+	--bg-code-text: #f0f0f1;
+	--bg-code-comment: #a7aaad;
+	--bg-code-hl: #f2a65a;
+	--bg-chip-training-bg: #fcf0e3;
+	--bg-chip-training: #8a4b0f;
+	--bg-chip-search-bg: #e7f0f9;
+	--bg-chip-search: #135e96;
+	--bg-chip-user-bg: #f0f0f1;
+	--bg-chip-user: #3c434a;
+	--bg-blocked: #3c434a;
+	--bg-track-off: #8c8f94;
+	--bg-warning: #b45309;
+	--bg-success: #00a32a;
+	--bg-s1: 4px;
+	--bg-s2: 8px;
+	--bg-s3: 12px;
+	--bg-s4: 16px;
+	--bg-s5: 24px;
+	--bg-s6: 32px;
+
+	max-width: 1280px;
+	font-family: var(--bg-font);
+	font-size: 14px;
+	color: var(--bg-text);
+}
+
+.botgate-wrap *,
+.botgate-wrap *::before,
+.botgate-wrap *::after {
+	box-sizing: border-box;
+}
+
+.botgate-wrap h2 {
+	margin: 0 0 var(--bg-s2);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--bg-text);
+}
+
+.botgate-muted {
+	color: var(--bg-muted);
+}
+
+.botgate-small,
+.botgate-help {
+	font-size: 13px;
+}
+
+.botgate-help {
+	margin: var(--bg-s1) 0 0;
+	color: var(--bg-muted);
+}
+
+.botgate-wrap p.botgate-muted {
+	margin: 0 0 var(--bg-s4);
+}
+
+.botgate-wrap a:focus,
+.botgate-wrap button:focus-visible {
+	outline: 2px solid var(--bg-accent);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Header */
+
+.botgate-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--bg-s3);
+	margin: var(--bg-s4) 0 var(--bg-s4);
+}
+
+.botgate-brand {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s3);
+}
+
+.botgate-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: var(--bg-accent);
+	color: #fff;
+}
+
+.botgate-wrap .botgate-header h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.botgate-badge {
+	display: inline-block;
+	padding: 2px var(--bg-s2);
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+}
+
+.botgate-badge-free {
+	background: #dcdcde;
+	color: #3c434a;
+}
+
+.botgate-badge-pro {
+	background: #fcf0e3;
+	color: #8a4b0f;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+}
+
+.botgate-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bg-s3);
+}
+
+.botgate-wrap .botgate-upgrade.button {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	border-color: var(--bg-accent);
+	color: var(--bg-accent);
+	background: transparent;
+}
+
+.botgate-wrap .botgate-upgrade.button:hover {
+	border-color: var(--bg-accent-hover);
+	color: var(--bg-accent-hover);
+	background: var(--bg-accent-soft);
+}
+
+/* Tabs */
+
+.botgate-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--bg-s1);
+	border-bottom: 1px solid var(--bg-border);
+	margin-bottom: var(--bg-s5);
+}
+
+.botgate-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bg-s2);
+	min-height: 44px;
+	padding: 0 var(--bg-s4);
+	margin-bottom: -1px;
+	border-bottom: 3px solid transparent;
+	color: var(--bg-muted);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.botgate-tab:hover {
+	color: var(--bg-accent);
+}
+
+.botgate-tab.is-active {
+	border-bottom-color: var(--bg-accent);
+	color: var(--bg-text);
+}
+
+.botgate-wrap .wp-header-end {
+	visibility: hidden;
+	margin: 0;
+	border: 0;
+}
+
+.botgate-wrap .notice {
+	margin: 0 0 var(--bg-s4);
+}
+
+.botgate-wrap .notice-success {
+	border-left: 4px solid var(--bg-success);
+}
+
+.botgate-wrap .notice-warning {
+	border-left: 4px solid var(--bg-warning);
+}
+
+.botgate-notice ul {
+	margin: 0 0 var(--bg-s2) 1.25em;
+	list-style: disc;
+}
+
+/* Cards and layout */
+
+.botgate-card {
+	background: var(--bg-card);
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius);
+	padding: 20px;
+	margin-bottom: var(--bg-s5);
+}
+
+.botgate-summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--bg-s4);
+	margin-bottom: var(--bg-s5);
+}
+
+.botgate-summary .botgate-card {
+	margin-bottom: 0;
+}
+
+.botgate-stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bg-s1);
+}
+
+.botgate-stat-label {
+	font-size: 13px;
+	color: var(--bg-muted);
+}
+
+.botgate-stat-value {
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+}
+
+.botgate-stat-text {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.botgate-stat-text.is-warning {
+	color: var(--bg-warning);
+}
+
+.botgate-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+	gap: var(--bg-s5);
+	align-items: start;
+}
+
+.botgate-columns-even {
+	grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+}
+
+.botgate-main,
+.botgate-side {
+	min-width: 0;
+}
+
+.botgate-sticky {
+	position: sticky;
+	top: 48px;
+}
+
+.botgate-narrow {
+	max-width: 720px;
+}
+
+@media (max-width: 900px) {
+	.botgate-columns,
+	.botgate-columns-even {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.botgate-sticky {
+		position: static;
+	}
+}
+
+/* Presets */
+
+.botgate-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: var(--bg-s3);
+}
+
+.botgate-preset {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bg-s1);
+	min-height: 44px;
+	padding: var(--bg-s4);
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius);
+	background: var(--bg-card);
+	color: var(--bg-text);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.botgate-preset:hover {
+	border-color: var(--bg-accent);
+}
+
+.botgate-preset[aria-pressed="true"] {
+	border: 2px solid var(--bg-accent);
+	padding: calc(var(--bg-s4) - 1px);
+	background: var(--bg-accent-soft);
+}
+
+.botgate-preset-title {
+	font-weight: 600;
+}
+
+.botgate-preset-desc {
+	font-size: 13px;
+	color: var(--bg-muted);
+}
+
+.botgate-custom-note {
+	margin: var(--bg-s3) 0 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bg-accent-hover);
+}
+
+.botgate-custom-note[hidden] {
+	display: none;
+}
+
+/* Bot table */
+
+.botgate-table-wrap {
+	overflow-x: auto;
+	margin: 0 -20px -20px;
+}
+
+.botgate-table {
+	width: 100%;
+	min-width: 600px;
+	border-collapse: collapse;
+}
+
+.botgate-table th,
+.botgate-table td {
+	padding: var(--bg-s2) 20px;
+	border-top: 1px solid var(--bg-border);
+	text-align: left;
+	vertical-align: middle;
+}
+
+.botgate-table thead th {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bg-muted);
+}
+
+.botgate-table .botgate-col-access {
+	text-align: right;
+}
+
+.botgate-bot-name code {
+	padding: 0;
+	background: none;
+	font-family: var(--bg-mono);
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--bg-text);
+	white-space: nowrap;
+}
+
+.botgate-chip {
+	display: inline-block;
+	padding: 2px var(--bg-s2);
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.botgate-chip-training {
+	background: var(--bg-chip-training-bg);
+	color: var(--bg-chip-training);
+}
+
+.botgate-chip-search {
+	background: var(--bg-chip-search-bg);
+	color: var(--bg-chip-search);
+}
+
+.botgate-chip-user {
+	background: var(--bg-chip-user-bg);
+	color: var(--bg-chip-user);
+}
+
+/* Switch */
+
+.botgate-switch {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--bg-s2);
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0 var(--bg-s1);
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.botgate-switch-label {
+	min-width: 56px;
+	text-align: right;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bg-muted);
+}
+
+.botgate-switch[aria-checked="true"] .botgate-switch-label {
+	color: var(--bg-accent);
+}
+
+.botgate-switch-track {
+	position: relative;
+	width: 36px;
+	height: 20px;
+	border-radius: 999px;
+	background: var(--bg-track-off);
+	transition: background-color 0.15s ease;
+}
+
+.botgate-switch[aria-checked="true"] .botgate-switch-track {
+	background: var(--bg-accent);
+}
+
+.botgate-switch-thumb {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.15s ease;
+}
+
+.botgate-switch[aria-checked="true"] .botgate-switch-thumb {
+	transform: translateX(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.botgate-switch-track,
+	.botgate-switch-thumb {
+		transition: none;
+	}
+}
+
+/* Code panel */
+
+.botgate-code {
+	max-height: 420px;
+	overflow: auto;
+	margin: 0;
+	padding: var(--bg-s4);
+	border-radius: 6px;
+	background: var(--bg-code-bg);
+	color: var(--bg-code-text);
+	font-family: var(--bg-mono);
+	font-size: 13px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.botgate-code[aria-busy="true"] {
+	opacity: 0.7;
+}
+
+.botgate-code-comment {
+	color: var(--bg-code-comment);
+}
+
+.botgate-code-hl {
+	color: var(--bg-code-hl);
+}
+
+.botgate-side .botgate-save.button {
+	width: 100%;
+	min-height: 44px;
+	justify-content: center;
+	font-size: 14px;
+}
+
+.botgate-side .botgate-small {
+	margin: var(--bg-s3) 0 0;
+}
+
+/* Forms */
+
+.botgate-wrap .button {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bg-s1);
+}
+
+.botgate-field {
+	margin-bottom: var(--bg-s4);
+}
+
+.botgate-field label {
+	display: block;
+	margin-bottom: var(--bg-s1);
+	font-weight: 600;
+}
+
+.botgate-field input[type="text"],
+.botgate-field textarea {
+	width: 100%;
+	max-width: none;
+}
+
+.botgate-help .botgate-counter {
+	float: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.botgate-counter.is-over {
+	color: var(--bg-warning);
+	font-weight: 600;
+}
+
+.botgate-fieldset {
+	margin: 0 0 var(--bg-s4);
+	padding: 0;
+	border: 0;
+}
+
+.botgate-fieldset legend {
+	margin-bottom: var(--bg-s2);
+	padding: 0;
+	font-weight: 600;
+}
+
+.botgate-checklist {
+	max-height: 280px;
+	overflow-y: auto;
+	padding: var(--bg-s1) var(--bg-s3);
+	border: 1px solid var(--bg-border);
+	border-radius: 6px;
+}
+
+.botgate-check {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s2);
+	min-height: 44px;
+}
+
+.botgate-check input[type="checkbox"] {
+	margin: 0;
+}
+
+.botgate-divider {
+	margin: var(--bg-s4) 0;
+	border: 0;
+	border-top: 1px solid var(--bg-border);
+}
+
+.botgate-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bg-s4);
+	margin-bottom: var(--bg-s5);
+}
+
+/* llms.txt status */
+
+.botgate-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--bg-s4);
+}
+
+.botgate-status h2 {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s2);
+}
+
+.botgate-wrap .botgate-status p.botgate-muted {
+	margin: 0;
+}
+
+.botgate-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--bg-success);
+}
+
+/* Pro teaser */
+
+.botgate-pro-card h2 {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s2);
+}
+
+.botgate-list {
+	margin: 0 0 var(--bg-s4) 1.25em;
+	list-style: disc;
+}
+
+.botgate-list li {
+	margin-bottom: var(--bg-s2);
+}
