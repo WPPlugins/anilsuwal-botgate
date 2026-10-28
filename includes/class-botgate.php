@@ -38,6 +38,8 @@ class BotGate {
 	 * Registers hooks.
 	 */
 	private function init() {
+		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
+
 		BotGate_Robots::init();
 		BotGate_Llms::init();
 		BotGate_Site_Health::init();
@@ -45,6 +47,14 @@ class BotGate {
 		if ( is_admin() && class_exists( 'BotGate_Admin' ) ) {
 			BotGate_Admin::init();
 		}
+	}
+
+	/**
+	 * Loads the translations bundled in /languages. Language packs from
+	 * translate.wordpress.org in wp-content/languages/plugins take precedence.
+	 */
+	public static function load_textdomain() {
+		load_plugin_textdomain( 'anilsuwal-botgate', false, dirname( plugin_basename( BOTGATE_FILE ) ) . '/languages' );
 	}
 
 	/**

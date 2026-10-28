@@ -4,7 +4,7 @@ Tags: ai, robots.txt, llms.txt, crawler, gptbot
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ Only the pages and categories you select, and only published content that is not
 5. The AI Bots screen on a phone.
 
 == Changelog ==
+
+= 1.0.1 =
+Add Multilanguage options
+*
 
 = 1.0.0 =
 * First release.

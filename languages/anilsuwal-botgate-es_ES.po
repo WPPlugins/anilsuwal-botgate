@@ -1,0 +1,463 @@
+# Copyright (C) 2026 Anil Suwal
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BotGate – AI Crawler Control 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/anilsuwal-botgate/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-28T02:34:24+00:00\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: anilsuwal-botgate\n"
+"PO-Revision-Date: 2026-10-28 02:45+0000\n"
+"Last-Translator: Anil Suwal\n"
+"Language-Team: Spanish (Spain)\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. Plugin Name of the plugin
+#: botgate.php
+#: includes/admin/class-admin.php:48
+msgid "BotGate – AI Crawler Control"
+msgstr "BotGate – Control de rastreadores de IA"
+
+#. Description of the plugin
+#: botgate.php
+msgid "Control which AI bots can read your content through robots.txt rules, and publish an llms.txt file for AI search tools."
+msgstr "Controla qué bots de IA pueden leer tu contenido mediante reglas en robots.txt y publica un archivo llms.txt para las herramientas de búsqueda con IA."
+
+#. Author of the plugin
+#: botgate.php
+msgid "Anil Suwal"
+msgstr "Anil Suwal"
+
+#: includes/admin/class-admin.php:49
+#: includes/admin/views/header.php:21
+#: includes/class-site-health.php:49
+msgid "BotGate"
+msgstr "BotGate"
+
+#: includes/admin/class-admin.php:84
+#: includes/admin/class-admin.php:110
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/admin/class-admin.php:98
+msgid "AI Bots"
+msgstr "Bots de IA"
+
+#: includes/admin/class-admin.php:102
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: includes/admin/class-admin.php:106
+msgid "Visit log"
+msgstr "Registro de visitas"
+
+#: includes/admin/class-admin.php:185
+#: includes/admin/views/tab-bots.php:121
+msgid "Allowed"
+msgstr "Permitido"
+
+#: includes/admin/class-admin.php:186
+#: includes/admin/views/tab-bots.php:121
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. translators: %d: number of characters typed.
+#: includes/admin/class-admin.php:188
+#, php-format
+msgid "%d / 300 characters"
+msgstr "%d / 300 caracteres"
+
+#: includes/admin/class-admin.php:189
+msgid "Could not refresh the preview. Your settings are not affected."
+msgstr "No se pudo actualizar la vista previa. Tus ajustes no se han visto afectados."
+
+#: includes/admin/class-admin.php:190
+msgid "You have unsaved changes."
+msgstr "Tienes cambios sin guardar."
+
+#: includes/admin/class-admin.php:340
+msgid "Settings saved. Your robots.txt is updated."
+msgstr "Ajustes guardados. Tu robots.txt se ha actualizado."
+
+#: includes/admin/class-admin.php:342
+msgid "Settings saved. Your llms.txt is regenerated."
+msgstr "Ajustes guardados. Tu llms.txt se ha regenerado."
+
+#: includes/admin/class-admin.php:344
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: includes/admin/class-admin.php:429
+#: includes/admin/views/header.php:23
+msgid "PRO"
+msgstr "PRO"
+
+#. translators: %s: plugin version, e.g. 1.0.
+#: includes/admin/views/header.php:28
+#, php-format
+msgid "Free %s"
+msgstr "Gratis %s"
+
+#: includes/admin/views/header.php:36
+#: includes/admin/views/tab-log.php:24
+msgid "Upgrade to Pro"
+msgstr "Actualizar a Pro"
+
+#: includes/admin/views/header.php:37
+#: includes/admin/views/tab-bots.php:141
+#: includes/admin/views/tab-llms.php:60
+#: includes/admin/views/tab-log.php:25
+#: includes/admin/views/tab-settings.php:59
+msgid "(opens in a new tab)"
+msgstr "(se abre en una nueva pestaña)"
+
+#: includes/admin/views/header.php:43
+msgid "BotGate sections"
+msgstr "Secciones de BotGate"
+
+#: includes/admin/views/tab-bots.php:29
+msgid "Your robots.txt rules may not reach AI crawlers:"
+msgstr "Es posible que tus reglas de robots.txt no lleguen a los rastreadores de IA:"
+
+#: includes/admin/views/tab-bots.php:40
+msgid "AI bots blocked"
+msgstr "Bots de IA bloqueados"
+
+#: includes/admin/views/tab-bots.php:44
+msgid "AI bots allowed"
+msgstr "Bots de IA permitidos"
+
+#: includes/admin/views/tab-bots.php:48
+msgid "robots.txt rules"
+msgstr "Reglas de robots.txt"
+
+#. translators: %d: number of problems found.
+#: includes/admin/views/tab-bots.php:55
+#, php-format
+msgid "Active, %d conflict found"
+msgid_plural "Active, %d conflicts found"
+msgstr[0] "Activas, %d conflicto encontrado"
+msgstr[1] "Activas, %d conflictos encontrados"
+
+#: includes/admin/views/tab-bots.php:62
+msgid "Active, no conflicts"
+msgstr "Activas, sin conflictos"
+
+#: includes/admin/views/tab-bots.php:70
+msgid "Quick presets"
+msgstr "Preajustes rápidos"
+
+#: includes/admin/views/tab-bots.php:71
+msgid "Pick a starting point, then fine-tune any bot below."
+msgstr "Elige un punto de partida y luego ajusta cualquier bot más abajo."
+
+#: includes/admin/views/tab-bots.php:81
+msgid "Custom rules: you changed individual bots."
+msgstr "Reglas personalizadas: has cambiado bots individuales."
+
+#: includes/admin/views/tab-bots.php:86
+msgid "AI crawlers"
+msgstr "Rastreadores de IA"
+
+#: includes/admin/views/tab-bots.php:91
+msgid "Bot"
+msgstr "Bot"
+
+#: includes/admin/views/tab-bots.php:92
+msgid "Company"
+msgstr "Empresa"
+
+#: includes/admin/views/tab-bots.php:93
+msgid "Purpose"
+msgstr "Finalidad"
+
+#: includes/admin/views/tab-bots.php:94
+msgid "Access"
+msgstr "Acceso"
+
+#. translators: %s: bot user agent, e.g. GPTBot.
+#: includes/admin/views/tab-bots.php:102
+#, php-format
+msgid "Allow %s"
+msgstr "Permitir %s"
+
+#: includes/admin/views/tab-bots.php:135
+msgid "robots.txt preview"
+msgstr "Vista previa de robots.txt"
+
+#: includes/admin/views/tab-bots.php:136
+msgid "These rules are added to your virtual robots.txt."
+msgstr "Estas reglas se añaden a tu robots.txt virtual."
+
+#: includes/admin/views/tab-bots.php:140
+msgid "View live robots.txt"
+msgstr "Ver el robots.txt publicado"
+
+#: includes/admin/views/tab-bots.php:146
+#: includes/admin/views/tab-settings.php:44
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: includes/admin/views/tab-bots.php:150
+msgid "Some bots ignore robots.txt."
+msgstr "Algunos bots ignoran robots.txt."
+
+#: includes/admin/views/tab-bots.php:151
+msgid "Pro adds server-level blocking."
+msgstr "Pro añade bloqueo a nivel de servidor."
+
+#: includes/admin/views/tab-llms.php:41
+msgid "A physical llms.txt file is being served instead"
+msgstr "Se está sirviendo un archivo llms.txt físico en su lugar"
+
+#: includes/admin/views/tab-llms.php:42
+msgid "An llms.txt file exists in your site root and overrides the generated one. Delete or rename it to let BotGate serve llms.txt."
+msgstr "Hay un archivo llms.txt en la raíz de tu sitio que reemplaza al generado. Bórralo o cámbiale el nombre para que BotGate pueda servir llms.txt."
+
+#: includes/admin/views/tab-llms.php:44
+msgid "Your llms.txt is live"
+msgstr "Tu llms.txt está publicado"
+
+#. translators: %s: llms.txt URL without the scheme.
+#: includes/admin/views/tab-llms.php:50
+#, php-format
+msgid "Served at %s · regenerates when you publish or update content"
+msgstr "Servido en %s · se regenera cuando publicas o actualizas contenido"
+
+#: includes/admin/views/tab-llms.php:59
+msgid "View file"
+msgstr "Ver archivo"
+
+#: includes/admin/views/tab-llms.php:72
+msgid "Site summary"
+msgstr "Resumen del sitio"
+
+#: includes/admin/views/tab-llms.php:75
+msgid "Site name"
+msgstr "Nombre del sitio"
+
+#: includes/admin/views/tab-llms.php:80
+msgid "Short description for AI tools"
+msgstr "Descripción breve para herramientas de IA"
+
+#: includes/admin/views/tab-llms.php:83
+msgid "Keep it under 300 characters."
+msgstr "Mantenla por debajo de 300 caracteres."
+
+#: includes/admin/views/tab-llms.php:90
+msgid "Content to include"
+msgstr "Contenido a incluir"
+
+#: includes/admin/views/tab-llms.php:93
+#: includes/class-llms.php:159
+msgid "Pages"
+msgstr "Páginas"
+
+#: includes/admin/views/tab-llms.php:102
+#: includes/class-llms.php:160
+msgid "(no title)"
+msgstr "(sin título)"
+
+#: includes/admin/views/tab-llms.php:112
+msgid "(password protected, never included)"
+msgstr "(protegida con contraseña, nunca se incluye)"
+
+#: includes/admin/views/tab-llms.php:119
+msgid "No published pages yet."
+msgstr "Aún no hay páginas publicadas."
+
+#: includes/admin/views/tab-llms.php:124
+msgid "Post categories"
+msgstr "Categorías de entradas"
+
+#. translators: %d: number of posts listed per category.
+#: includes/admin/views/tab-llms.php:130
+#, php-format
+msgid "Lists the latest %d post from each selected category."
+msgid_plural "Lists the latest %d posts from each selected category."
+msgstr[0] "Muestra la %d entrada más reciente de cada categoría seleccionada."
+msgstr[1] "Muestra las %d entradas más recientes de cada categoría seleccionada."
+
+#: includes/admin/views/tab-llms.php:150
+msgid "No categories yet."
+msgstr "Aún no hay categorías."
+
+#: includes/admin/views/tab-llms.php:158
+msgid "Never include password-protected or private content"
+msgstr "No incluir nunca contenido privado o protegido con contraseña"
+
+#: includes/admin/views/tab-llms.php:160
+msgid "Always on. Drafts, private and password-protected content are never listed."
+msgstr "Siempre activado. Los borradores y el contenido privado o protegido con contraseña nunca se incluyen."
+
+#: includes/admin/views/tab-llms.php:164
+msgid "Save and regenerate"
+msgstr "Guardar y regenerar"
+
+#: includes/admin/views/tab-llms.php:167
+msgid "Need the full-content llms-full.txt? Available in Pro."
+msgstr "¿Necesitas llms-full.txt con el contenido completo? Disponible en Pro."
+
+#: includes/admin/views/tab-llms.php:175
+msgid "Preview"
+msgstr "Vista previa"
+
+#: includes/admin/views/tab-llms.php:176
+msgid "Exactly what AI tools will read"
+msgstr "Exactamente lo que leerán las herramientas de IA"
+
+#: includes/admin/views/tab-log.php:13
+msgid "See which AI bots visit your site"
+msgstr "Descubre qué bots de IA visitan tu sitio"
+
+#: includes/admin/views/tab-log.php:14
+msgid "robots.txt is a request, not a lock. The visit log shows which bots actually read your pages and whether they respected your rules."
+msgstr "robots.txt es una petición, no un cerrojo. El registro de visitas muestra qué bots leen realmente tus páginas y si respetaron tus reglas."
+
+#: includes/admin/views/tab-log.php:16
+msgid "Log of AI bot requests with time, page and result, for 24 hours, 7 days or 30 days"
+msgstr "Registro de peticiones de bots de IA con hora, página y resultado, de las últimas 24 horas, 7 días o 30 días"
+
+#: includes/admin/views/tab-log.php:17
+msgid "Chart of requests per bot, blocked and allowed"
+msgstr "Gráfico de peticiones por bot, bloqueadas y permitidas"
+
+#: includes/admin/views/tab-log.php:18
+msgid "Server-level blocking (HTTP 403) for bots that ignore robots.txt"
+msgstr "Bloqueo a nivel de servidor (HTTP 403) para los bots que ignoran robots.txt"
+
+#: includes/admin/views/tab-log.php:19
+msgid "Alerts for new bots that are not on the known list"
+msgstr "Avisos de bots nuevos que no están en la lista conocida"
+
+#: includes/admin/views/tab-log.php:20
+msgid "CSV export, with IP addresses hashed for privacy"
+msgstr "Exportación a CSV, con las direcciones IP cifradas con hash por privacidad"
+
+#: includes/admin/views/tab-settings.php:19
+msgid "General"
+msgstr "General"
+
+#: includes/admin/views/tab-settings.php:23
+msgid "Show a warning if a physical robots.txt exists"
+msgstr "Mostrar un aviso si existe un robots.txt físico"
+
+#: includes/admin/views/tab-settings.php:25
+msgid "A robots.txt file in your site root overrides the rules BotGate adds."
+msgstr "Un archivo robots.txt en la raíz de tu sitio anula las reglas que añade BotGate."
+
+#: includes/admin/views/tab-settings.php:29
+msgid "Delete all data on uninstall"
+msgstr "Borrar todos los datos al desinstalar"
+
+#: includes/admin/views/tab-settings.php:31
+msgid "Removes BotGate settings and cached files when you delete the plugin."
+msgstr "Elimina los ajustes de BotGate y los archivos en caché cuando borras el plugin."
+
+#: includes/admin/views/tab-settings.php:50
+msgid "More settings in Pro"
+msgstr "Más ajustes en Pro"
+
+#: includes/admin/views/tab-settings.php:52
+msgid "Email alerts when an unknown bot crosses a request threshold"
+msgstr "Avisos por correo electrónico cuando un bot desconocido supera un umbral de peticiones"
+
+#: includes/admin/views/tab-settings.php:53
+msgid "Visit log retention of 7, 30 or 90 days"
+msgstr "Conservación del registro de visitas durante 7, 30 o 90 días"
+
+#: includes/admin/views/tab-settings.php:54
+msgid "Block IP ranges for bots that fake their user agent"
+msgstr "Bloqueo de rangos de IP para bots que falsifican su agente de usuario"
+
+#: includes/admin/views/tab-settings.php:55
+msgid "Import and export settings as JSON"
+msgstr "Importación y exportación de ajustes en JSON"
+
+#: includes/admin/views/tab-settings.php:58
+msgid "Learn about Pro"
+msgstr "Más información sobre Pro"
+
+#: includes/class-bot-list.php:140
+msgid "AI search"
+msgstr "Búsqueda con IA"
+
+#: includes/class-bot-list.php:142
+msgid "User request"
+msgstr "Petición del usuario"
+
+#: includes/class-bot-list.php:144
+msgid "AI training"
+msgstr "Entrenamiento de IA"
+
+#: includes/class-bot-list.php:156
+msgid "Block training, allow search"
+msgstr "Bloquear entrenamiento, permitir búsqueda"
+
+#: includes/class-bot-list.php:157
+msgid "Recommended. Stay visible in AI search without feeding model training."
+msgstr "Recomendado. Sigue siendo visible en las búsquedas con IA sin alimentar el entrenamiento de modelos."
+
+#: includes/class-bot-list.php:160
+msgid "Block all AI bots"
+msgstr "Bloquear todos los bots de IA"
+
+#: includes/class-bot-list.php:161
+msgid "Keep every known AI crawler out of your content."
+msgstr "Mantén a todos los rastreadores de IA conocidos fuera de tu contenido."
+
+#: includes/class-bot-list.php:164
+msgid "Allow all AI bots"
+msgstr "Permitir todos los bots de IA"
+
+#: includes/class-bot-list.php:165
+msgid "Let every known AI crawler read your site."
+msgstr "Deja que todos los rastreadores de IA conocidos lean tu sitio."
+
+#: includes/class-llms.php:319
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+#: includes/class-robots.php:105
+msgid "A physical robots.txt file exists in your site root. It overrides the virtual robots.txt, so BotGate rules are not served. Delete or rename the file to let BotGate manage your rules."
+msgstr "Hay un archivo robots.txt físico en la raíz de tu sitio. Reemplaza al robots.txt virtual, por lo que las reglas de BotGate no se sirven. Borra o cambia el nombre del archivo para que BotGate gestione tus reglas."
+
+#: includes/class-robots.php:112
+msgid "Your site is set to discourage search engines (Settings → Reading). All crawlers are told to stay away, including AI search bots you allow."
+msgstr "Tu sitio está configurado para disuadir a los motores de búsqueda (Ajustes → Lectura). Se pide a todos los rastreadores que no accedan, incluidos los bots de búsqueda con IA que permitas."
+
+#: includes/class-robots.php:120
+msgid "Your site lives in a subdirectory. Crawlers only read robots.txt from the root of the domain, so rules served by WordPress are ignored."
+msgstr "Tu sitio está en un subdirectorio. Los rastreadores solo leen robots.txt desde la raíz del dominio, así que las reglas que sirve WordPress se ignoran."
+
+#: includes/class-robots.php:127
+msgid "Plain permalinks are enabled. Many servers only route /robots.txt and /llms.txt to WordPress when pretty permalinks are on (Settings → Permalinks)."
+msgstr "Los enlaces permanentes simples están activados. Muchos servidores solo envían /robots.txt y /llms.txt a WordPress cuando los enlaces permanentes amigables están activos (Ajustes → Enlaces permanentes)."
+
+#: includes/class-site-health.php:30
+msgid "BotGate robots.txt rules"
+msgstr "Reglas de robots.txt de BotGate"
+
+#: includes/class-site-health.php:46
+msgid "BotGate AI crawler rules are active in robots.txt"
+msgstr "Las reglas de rastreadores de IA de BotGate están activas en robots.txt"
+
+#: includes/class-site-health.php:52
+msgid "No conflicts found. Your AI crawler rules are served in the virtual robots.txt."
+msgstr "No se han encontrado conflictos. Tus reglas de rastreadores de IA se sirven en el robots.txt virtual."
+
+#: includes/class-site-health.php:56
+msgid "Manage AI bot access"
+msgstr "Gestionar el acceso de bots de IA"
+
+#: includes/class-site-health.php:65
+msgid "BotGate robots.txt rules may not reach AI crawlers"
+msgstr "Es posible que las reglas de robots.txt de BotGate no lleguen a los rastreadores de IA"
+
+#: includes/class-site-health.php:72
+msgid "BotGate found settings that affect your robots.txt:"
+msgstr "BotGate ha encontrado ajustes que afectan a tu robots.txt:"
