@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall: removes BotGate options and transients.
+ * Uninstall: removes BotGate options, history and cached files.
  *
  * @package BotGate
  */
@@ -16,8 +16,24 @@ function botgate_uninstall_site() {
 		return;
 	}
 
-	delete_option( 'botgate_settings' );
+	global $wpdb;
+
+	foreach ( array( 'botgate_settings', 'botgate_seen_bots', 'botgate_history', 'botgate_setup' ) as $botgate_option ) {
+		delete_option( $botgate_option );
+	}
 	delete_transient( 'botgate_llms_cache' );
+
+	// Each language's llms.txt has its own cache: botgate_llms_cache_{code}.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup on uninstall.
+	$botgate_rows = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
+			$wpdb->esc_like( '_transient_botgate_llms_cache_' ) . '%'
+		)
+	);
+	foreach ( $botgate_rows as $botgate_row ) {
+		delete_transient( substr( $botgate_row, strlen( '_transient_' ) ) );
+	}
 }
 
 if ( is_multisite() ) {

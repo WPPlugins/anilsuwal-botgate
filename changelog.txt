@@ -1,0 +1,18 @@
+== Changelog ==
+
+= 1.0.2 =
+* 16 more AI crawlers, including Claude-SearchBot, Perplexity-User, Amazonbot, DuckAssistBot and MistralAI-User.
+* Add your own bots on the AI Bots screen.
+* Folder rules for the AI bots you allow.
+* Content Signals and TDMRep opt-out signals.
+* Test a URL against your live robots.txt.
+* Copy or download the robots.txt rules.
+* llms.txt: other content types, an Optional links section, and descriptions from SEO plugins.
+* WP-CLI commands: `wp botgate`.
+
+= 1.0.1 =
+* Add Multilanguage options.
+* Translations for 35 languages, including Japanese, German, French, Portuguese, Italian, Dutch, Polish, Russian, Turkish, Chinese, Korean and Arabic.
+
+= 1.0.0 =
+* First release.

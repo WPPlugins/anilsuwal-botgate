@@ -59,7 +59,8 @@ class BotGate_Site_Health {
 		);
 
 		if ( $conflicts ) {
-			$is_critical = in_array( 'physical_file', wp_list_pluck( $conflicts, 'code' ), true );
+			// These two mean crawlers never get BotGate's rules; the others make them less reliable.
+			$is_critical = (bool) array_intersect( array( 'physical_file', 'block_removed' ), wp_list_pluck( $conflicts, 'code' ) );
 
 			$result['status']         = $is_critical ? 'critical' : 'recommended';
 			$result['label']          = __( 'BotGate robots.txt rules may not reach AI crawlers', 'anilsuwal-botgate' );

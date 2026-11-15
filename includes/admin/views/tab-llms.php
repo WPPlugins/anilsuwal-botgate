@@ -16,6 +16,8 @@ $botgate_name        = '' !== $botgate_llms['site_name'] ? $botgate_llms['site_n
 $botgate_desc        = '' !== $botgate_llms['description'] ? $botgate_llms['description'] : get_bloginfo( 'description' );
 $botgate_sel_pages   = array_map( 'absint', (array) $botgate_llms['pages'] );
 $botgate_sel_cats    = array_map( 'absint', (array) $botgate_llms['categories'] );
+$botgate_sel_types   = array_map( 'sanitize_key', (array) $botgate_llms['post_types'] );
+$botgate_types       = BotGate_Llms::get_post_types();
 $botgate_per_cat     = absint( $botgate_llms['posts_per_category'] );
 $botgate_llms_url    = BotGate_Llms::get_url();
 $botgate_has_file    = BotGate_Robots::physical_file_exists( 'llms.txt' );
@@ -34,6 +36,37 @@ $botgate_cats  = get_categories(
 		'orderby'    => 'name',
 	)
 );
+
+$botgate_ml_plugin = BotGate_Multilingual::get_plugin();
+$botgate_languages = BotGate_Llms::get_languages( $botgate_llms );
+
+// Sections in the order llms.txt lists them: the saved order first, then new ones in their default order.
+$botgate_titles = BotGate_Llms::get_section_titles();
+$botgate_active = $botgate_sel_pages ? array( 'pages' ) : array();
+foreach ( $botgate_cats as $botgate_cat ) {
+	if ( in_array( (int) $botgate_cat->term_id, $botgate_sel_cats, true ) ) {
+		$botgate_active[] = 'category-' . $botgate_cat->term_id;
+	}
+}
+if ( ! empty( $botgate_llms['category_archives'] ) && $botgate_sel_cats ) {
+	$botgate_active[] = 'archives';
+}
+foreach ( array_keys( $botgate_types ) as $botgate_type ) {
+	if ( in_array( $botgate_type, $botgate_sel_types, true ) ) {
+		$botgate_active[] = 'type-' . $botgate_type;
+	}
+}
+$botgate_sections = array();
+foreach ( BotGate_Llms::sanitize_sections( $botgate_llms['sections'] ) as $botgate_item ) {
+	if ( in_array( $botgate_item['key'], $botgate_active, true ) ) {
+		$botgate_sections[ $botgate_item['key'] ] = $botgate_item['title'];
+	}
+}
+foreach ( $botgate_active as $botgate_key ) {
+	if ( ! isset( $botgate_sections[ $botgate_key ] ) ) {
+		$botgate_sections[ $botgate_key ] = '';
+	}
+}
 ?>
 <section class="botgate-card botgate-status" aria-labelledby="botgate-llms-status">
 	<div>
@@ -146,10 +179,42 @@ $botgate_cats  = get_categories(
 								</label>
 							<?php endforeach; ?>
 						</div>
+						<label class="botgate-check">
+							<input type="checkbox" id="botgate-llms-archives" name="<?php echo esc_attr( $botgate_field ); ?>[category_archives]" value="1" <?php checked( ! empty( $botgate_llms['category_archives'] ) ); ?>>
+							<span><?php esc_html_e( 'Also list the selected categories themselves, with their descriptions, in a Categories section', 'anilsuwal-botgate' ); ?></span>
+						</label>
 					<?php else : ?>
 						<p class="botgate-muted"><?php esc_html_e( 'No categories yet.', 'anilsuwal-botgate' ); ?></p>
 					<?php endif; ?>
 				</fieldset>
+
+				<?php if ( $botgate_types ) : ?>
+					<fieldset class="botgate-fieldset">
+						<legend><?php esc_html_e( 'Other content types', 'anilsuwal-botgate' ); ?></legend>
+						<p class="botgate-help">
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: %d: number of items listed per content type. */
+									_n( 'Lists the latest %d item of each selected type.', 'Lists the latest %d items of each selected type.', $botgate_per_cat, 'anilsuwal-botgate' ),
+									$botgate_per_cat
+								)
+							);
+							?>
+						</p>
+						<div class="botgate-checklist">
+							<?php foreach ( $botgate_types as $botgate_type => $botgate_type_object ) : ?>
+								<label class="botgate-check">
+									<input type="checkbox" name="<?php echo esc_attr( $botgate_field ); ?>[post_types][]" value="<?php echo esc_attr( $botgate_type ); ?>"
+										<?php checked( in_array( $botgate_type, $botgate_sel_types, true ) ); ?>>
+									<span><?php echo esc_html( $botgate_type_object->labels->name ); ?></span>
+								</label>
+							<?php endforeach; ?>
+						</div>
+					</fieldset>
+				<?php endif; ?>
+
+				<p class="botgate-help"><?php esc_html_e( 'Each link shows the meta description from your SEO plugin, or the excerpt when there is none.', 'anilsuwal-botgate' ); ?></p>
 
 				<hr class="botgate-divider">
 
@@ -158,6 +223,90 @@ $botgate_cats  = get_categories(
 					<span><?php esc_html_e( 'Never include password-protected or private content', 'anilsuwal-botgate' ); ?></span>
 				</label>
 				<p class="botgate-help" id="botgate-privacy-help"><?php esc_html_e( 'Always on. Drafts, private and password-protected content are never listed.', 'anilsuwal-botgate' ); ?></p>
+			</section>
+
+			<section class="botgate-card" aria-labelledby="botgate-sections-title">
+				<h2 id="botgate-sections-title"><?php esc_html_e( 'Section order and headings', 'anilsuwal-botgate' ); ?></h2>
+				<p class="botgate-muted"><?php esc_html_e( 'Sections appear in llms.txt in this order. Type a heading to rename a section, or leave it empty to keep the default.', 'anilsuwal-botgate' ); ?></p>
+				<ol class="botgate-sections" id="botgate-llms-sections">
+					<?php
+					$botgate_index = 0;
+					foreach ( $botgate_sections as $botgate_key => $botgate_title ) {
+						$botgate_section = array(
+							'key'   => $botgate_key,
+							'name'  => isset( $botgate_titles[ $botgate_key ] ) ? $botgate_titles[ $botgate_key ] : $botgate_key,
+							'title' => $botgate_title,
+							'index' => (string) $botgate_index++,
+						);
+						include __DIR__ . '/llms-section.php';
+					}
+					?>
+				</ol>
+				<p class="botgate-help" id="botgate-sections-empty" <?php echo $botgate_sections ? 'hidden' : ''; ?>><?php esc_html_e( 'Pick pages, categories or content types above to add sections.', 'anilsuwal-botgate' ); ?></p>
+				<p class="botgate-help"><?php esc_html_e( 'Your extra links always come last, under "Optional".', 'anilsuwal-botgate' ); ?></p>
+				<p class="botgate-help screen-reader-text" id="botgate-sections-status" role="status"></p>
+				<template id="botgate-llms-section-template">
+					<?php
+					$botgate_section = array(
+						'key'   => '__KEY__',
+						'name'  => '__NAME__',
+						'title' => '',
+						'index' => '__INDEX__',
+					);
+					include __DIR__ . '/llms-section.php';
+					?>
+				</template>
+			</section>
+
+			<section class="botgate-card" aria-labelledby="botgate-exclude-title">
+				<h2 id="botgate-exclude-title"><?php esc_html_e( 'Leave out', 'anilsuwal-botgate' ); ?></h2>
+				<div class="botgate-field">
+					<label for="botgate-llms-exclude"><?php esc_html_e( 'Posts and pages to leave out of llms.txt', 'anilsuwal-botgate' ); ?></label>
+					<textarea id="botgate-llms-exclude" rows="3" name="<?php echo esc_attr( $botgate_field ); ?>[exclude]" placeholder="https://example.com/old-post/" spellcheck="false" aria-describedby="botgate-llms-exclude-help"><?php echo esc_textarea( BotGate_Llms::exclude_to_text( (array) $botgate_llms['exclude'] ) ); ?></textarea>
+					<p class="botgate-help" id="botgate-llms-exclude-help"><?php esc_html_e( 'One URL or post ID per line. They are left out even when their page, category or content type is selected.', 'anilsuwal-botgate' ); ?></p>
+				</div>
+			</section>
+
+			<?php if ( '' !== $botgate_ml_plugin ) : ?>
+				<section class="botgate-card" aria-labelledby="botgate-languages-title">
+					<h2 id="botgate-languages-title"><?php esc_html_e( 'Languages', 'anilsuwal-botgate' ); ?></h2>
+					<label class="botgate-check">
+						<input type="checkbox" id="botgate-llms-languages" name="<?php echo esc_attr( $botgate_field ); ?>[languages]" value="1" <?php checked( ! empty( $botgate_llms['languages'] ) ); ?> aria-describedby="botgate-languages-help">
+						<span>
+							<?php
+							echo esc_html(
+								sprintf(
+									/* translators: %s: multilingual plugin name, Polylang or WPML. */
+									__( 'Publish an llms.txt for each language in %s', 'anilsuwal-botgate' ),
+									'polylang' === $botgate_ml_plugin ? 'Polylang' : 'WPML'
+								)
+							);
+							?>
+						</span>
+					</label>
+					<p class="botgate-help" id="botgate-languages-help"><?php esc_html_e( '/llms.txt lists your default language and links to the others, such as /fr/llms.txt. Each file lists the translations of the content you pick here.', 'anilsuwal-botgate' ); ?></p>
+					<?php if ( count( $botgate_languages ) > 1 ) : ?>
+						<ul class="botgate-list botgate-small">
+							<?php foreach ( array_slice( $botgate_languages, 1, null, true ) as $botgate_code => $botgate_language ) : ?>
+								<li>
+									<a href="<?php echo esc_url( BotGate_Llms::get_url( $botgate_code ) ); ?>" target="_blank" rel="noopener noreferrer">
+										<?php echo esc_html( $botgate_language['name'] ); ?>
+										<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'anilsuwal-botgate' ); ?></span>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</section>
+			<?php endif; ?>
+
+			<section class="botgate-card" aria-labelledby="botgate-links-title">
+				<h2 id="botgate-links-title"><?php esc_html_e( 'Extra links', 'anilsuwal-botgate' ); ?></h2>
+				<div class="botgate-field">
+					<label for="botgate-llms-links"><?php esc_html_e( 'One link per line: Title | URL | optional description', 'anilsuwal-botgate' ); ?></label>
+					<textarea id="botgate-llms-links" rows="4" name="<?php echo esc_attr( $botgate_field ); ?>[links]" placeholder="https://example.com/docs/" spellcheck="false" aria-describedby="botgate-llms-links-help"><?php echo esc_textarea( BotGate_Llms::links_to_text( (array) $botgate_llms['links'] ) ); ?></textarea>
+					<p class="botgate-help" id="botgate-llms-links-help"><?php esc_html_e( 'Listed under the "Optional" heading, which AI tools may skip when they need a shorter context.', 'anilsuwal-botgate' ); ?></p>
+				</div>
 			</section>
 
 			<div class="botgate-actions">

@@ -10,6 +10,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$botgate_history = BotGate_History::get_entries();
 ?>
 <form method="post" action="options.php" class="botgate-form botgate-narrow">
 	<?php settings_fields( BotGate_Admin::GROUP ); ?>
@@ -42,8 +44,71 @@ defined( 'ABSPATH' ) || exit;
 
 	<div class="botgate-actions">
 		<?php submit_button( __( 'Save changes', 'anilsuwal-botgate' ), 'primary', 'submit', false ); ?>
+		<a class="botgate-small" href="<?php echo esc_url( BotGate_Admin::tab_url( 'setup' ) ); ?>"><?php esc_html_e( 'Run the setup wizard again', 'anilsuwal-botgate' ); ?></a>
 	</div>
 </form>
+
+<section class="botgate-card botgate-narrow" aria-labelledby="botgate-history-title">
+	<h2 id="botgate-history-title"><?php esc_html_e( 'Recent changes', 'anilsuwal-botgate' ); ?></h2>
+	<?php if ( $botgate_history ) : ?>
+		<p class="botgate-muted">
+			<?php
+			echo esc_html(
+				sprintf(
+					/* translators: %d: number of changes kept. */
+					__( 'The last %d changes to BotGate settings, from this screen, WP-CLI or the REST API.', 'anilsuwal-botgate' ),
+					BotGate_History::MAX
+				)
+			);
+			?>
+		</p>
+		<div class="botgate-table-wrap">
+			<table class="botgate-table botgate-history">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'When', 'anilsuwal-botgate' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Who', 'anilsuwal-botgate' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'What changed', 'anilsuwal-botgate' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $botgate_history as $botgate_entry ) : ?>
+						<tr>
+							<td>
+								<time datetime="<?php echo esc_attr( gmdate( 'c', (int) $botgate_entry['time'] ) ); ?>" title="<?php echo esc_attr( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $botgate_entry['time'] ) ); ?>">
+									<?php
+									/* translators: %s: time since the change, e.g. "5 mins". */
+									echo esc_html( sprintf( __( '%s ago', 'anilsuwal-botgate' ), human_time_diff( (int) $botgate_entry['time'] ) ) );
+									?>
+								</time>
+							</td>
+							<td><?php echo esc_html( BotGate_History::get_author( $botgate_entry ) ); ?></td>
+							<td>
+								<ul class="botgate-history-changes">
+									<?php foreach ( (array) $botgate_entry['changes'] as $botgate_change ) : ?>
+										<li><?php echo esc_html( BotGate_History::describe( (array) $botgate_change ) ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+	<?php else : ?>
+		<p class="botgate-muted"><?php esc_html_e( 'No changes yet. Changes saved from now on are listed here.', 'anilsuwal-botgate' ); ?></p>
+	<?php endif; ?>
+</section>
+
+<section class="botgate-card botgate-narrow" aria-labelledby="botgate-reset-title">
+	<h2 id="botgate-reset-title"><?php esc_html_e( 'Reset settings', 'anilsuwal-botgate' ); ?></h2>
+	<p class="botgate-muted"><?php esc_html_e( 'Puts every BotGate setting back to its default: the recommended preset, no bots or folder rules of your own, usage signals off, and an llms.txt with only your site name and description.', 'anilsuwal-botgate' ); ?></p>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="botgate-reset-form">
+		<input type="hidden" name="action" value="botgate_reset">
+		<?php wp_nonce_field( 'botgate_reset' ); ?>
+		<button type="submit" class="button botgate-button-danger"><?php esc_html_e( 'Reset to defaults', 'anilsuwal-botgate' ); ?></button>
+	</form>
+</section>
 
 <?php if ( $show_upsell ) : ?>
 	<section class="botgate-card botgate-narrow botgate-pro-card" aria-labelledby="botgate-pro-settings-title">

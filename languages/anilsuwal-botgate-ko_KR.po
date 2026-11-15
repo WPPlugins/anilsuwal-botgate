@@ -1,0 +1,1288 @@
+# Copyright (C) 2026 Anil Suwal
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BotGate – AI Crawler Control 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/anilsuwal-botgate/\n"
+"POT-Creation-Date: 2026-11-14T16:36:43+00:00\n"
+"PO-Revision-Date: 2026-10-31 07:14+0000\n"
+"Last-Translator: Anil Suwal\n"
+"Language-Team: Korean\n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: anilsuwal-botgate\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Plugin Name of the plugin
+#: botgate.php
+msgid "BotGate – AI Crawler Control"
+msgstr "BotGate – AI 크롤러 제어"
+
+#. Description of the plugin
+#: botgate.php
+msgid "Control which AI bots can read your content through robots.txt rules, and publish an llms.txt file for AI search tools."
+msgstr "robots.txt 규칙으로 어떤 AI 봇이 콘텐츠를 읽을 수 있는지 관리하고, AI 검색 도구를 위한 llms.txt 파일을 게시합니다."
+
+#. Author of the plugin
+#: botgate.php
+msgid "Anil Suwal"
+msgstr "Anil Suwal"
+
+#: includes/admin/class-admin.php:68 includes/admin/views/header.php:21
+#: includes/class-site-health.php:49
+msgid "BotGate"
+msgstr "BotGate"
+
+#: includes/admin/class-admin.php:103 includes/admin/class-admin.php:129
+msgid "Settings"
+msgstr "설정"
+
+#: includes/admin/class-admin.php:117
+msgid "AI Bots"
+msgstr "AI 봇"
+
+#: includes/admin/class-admin.php:121
+#: includes/admin/views/dashboard-widget.php:76
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: includes/admin/class-admin.php:125
+msgid "Visit log"
+msgstr "방문 로그"
+
+#: includes/admin/class-admin.php:224 includes/admin/views/bot-row.php:77
+#: includes/admin/views/tab-bots.php:139
+msgid "Allowed"
+msgstr "허용됨"
+
+#: includes/admin/class-admin.php:225 includes/admin/views/bot-row.php:77
+#: includes/admin/views/tab-bots.php:140
+msgid "Blocked"
+msgstr "차단됨"
+
+#. translators: %d: number of characters typed.
+#: includes/admin/class-admin.php:227
+#, php-format
+msgid "%d / 300 characters"
+msgstr "%d / 300자"
+
+#: includes/admin/class-admin.php:228
+msgid "Could not refresh the preview. Your settings are not affected."
+msgstr "미리보기를 새로 고칠 수 없습니다. 설정에는 영향이 없습니다."
+
+#: includes/admin/class-admin.php:229
+msgid "You have unsaved changes."
+msgstr "저장하지 않은 변경 사항이 있습니다."
+
+#: includes/admin/class-admin.php:230
+msgid "Enter a user agent, such as ExampleBot."
+msgstr "사용자 에이전트를 입력하세요(예: ExampleBot)."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:232
+#, php-format
+msgid "%s is already in the list."
+msgstr "%s은(는) 이미 목록에 있습니다."
+
+#. translators: %d: maximum number of bots.
+#: includes/admin/class-admin.php:234
+#, php-format
+msgid "You can add up to %d bots."
+msgstr "봇은 최대 %d개까지 추가할 수 있습니다."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:236
+#, php-format
+msgid "%s added. Save changes to update robots.txt."
+msgstr "%s을(를) 추가했습니다. robots.txt를 업데이트하려면 변경 사항을 저장하세요."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#. translators: %s: bot user agent, e.g. GPTBot.
+#: includes/admin/class-admin.php:238 includes/admin/views/bot-row.php:25
+#, php-format
+msgid "Allow %s"
+msgstr "%s 허용"
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:240 includes/admin/views/bot-row.php:27
+#, php-format
+msgid "Remove %s"
+msgstr "%s 제거"
+
+#: includes/admin/class-admin.php:241
+msgid "Rules copied."
+msgstr "규칙을 복사했습니다."
+
+#: includes/admin/class-admin.php:242
+msgid "Could not copy. Select the rules and copy them by hand."
+msgstr "복사할 수 없습니다. 규칙을 선택해 직접 복사하세요."
+
+#. translators: %s: robots.txt rule, e.g. "Disallow: /members/".
+#: includes/admin/class-admin.php:244
+#, php-format
+msgid "Allowed by %s"
+msgstr "%s에 의해 허용됨"
+
+#. translators: %s: robots.txt rule, e.g. "Disallow: /members/".
+#: includes/admin/class-admin.php:246
+#, php-format
+msgid "Blocked by %s"
+msgstr "%s에 의해 차단됨"
+
+#: includes/admin/class-admin.php:247
+msgid "Allowed: no rule matches this page."
+msgstr "허용됨: 이 페이지와 일치하는 규칙이 없습니다."
+
+#: includes/admin/class-admin.php:248
+msgid "Checked against the physical robots.txt file."
+msgstr "실제 robots.txt 파일 기준으로 확인했습니다."
+
+#: includes/admin/class-admin.php:249
+msgid "Could not run the test."
+msgstr "테스트를 실행할 수 없습니다."
+
+#. translators: 1: number of bots allowed. 2: number of bots blocked.
+#: includes/admin/class-admin.php:251
+#, php-format
+msgid "%1$d allowed, %2$d blocked on this page."
+msgstr ""
+
+#: includes/admin/class-admin.php:252
+msgid "No rule matches"
+msgstr ""
+
+#: includes/admin/class-admin.php:253 includes/admin/views/tab-bots.php:154
+#: includes/admin/views/tab-bots.php:362
+msgid "Bot"
+msgstr "봇"
+
+#: includes/admin/class-admin.php:254
+msgid "Result"
+msgstr ""
+
+#. translators: 1: number of bots shown. 2: number of bots in the list.
+#: includes/admin/class-admin.php:256
+#, php-format
+msgid "Showing %1$d of %2$d bots"
+msgstr ""
+
+#: includes/admin/class-admin.php:257
+msgid "Checking your live robots.txt..."
+msgstr ""
+
+#: includes/admin/class-admin.php:258
+msgid "Could not run the check."
+msgstr ""
+
+#. translators: %s: robots.txt URL.
+#: includes/admin/class-admin.php:260
+#, php-format
+msgid "Checked %s"
+msgstr ""
+
+#: includes/admin/class-admin.php:261
+msgid "Reset all BotGate settings to their defaults? This cannot be undone."
+msgstr ""
+
+#. translators: %s: section heading, e.g. "Pages".
+#: includes/admin/class-admin.php:263 includes/admin/views/llms-section.php:26
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: section heading, e.g. "Pages".
+#: includes/admin/class-admin.php:265 includes/admin/views/llms-section.php:27
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: 1: section heading, e.g. "Pages". 2: position. 3: number of sections.
+#: includes/admin/class-admin.php:267
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr ""
+
+#. translators: 1: step number. 2: number of steps.
+#: includes/admin/class-admin.php:269
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/admin/class-admin.php:570
+msgid "Settings saved. Your robots.txt is updated."
+msgstr "설정이 저장되었습니다. robots.txt가 업데이트되었습니다."
+
+#: includes/admin/class-admin.php:572
+msgid "Settings saved. Your llms.txt is regenerated."
+msgstr "설정이 저장되었습니다. llms.txt가 다시 생성되었습니다."
+
+#: includes/admin/class-admin.php:574
+msgid "BotGate is set up. Your robots.txt and llms.txt are updated."
+msgstr ""
+
+#: includes/admin/class-admin.php:576
+msgid "Settings saved."
+msgstr "설정이 저장되었습니다."
+
+#: includes/admin/class-admin.php:622 includes/admin/class-admin.php:636
+#: includes/admin/class-admin.php:650 includes/class-live-check.php:188
+#: includes/class-llms.php:731 includes/class-robots-tester.php:201
+msgid "You are not allowed to do this."
+msgstr "이 작업을 수행할 권한이 없습니다."
+
+#: includes/admin/class-admin.php:679
+msgid "BotGate is active."
+msgstr ""
+
+#: includes/admin/class-admin.php:679 includes/admin/views/notices.php:25
+msgid "Choose how AI bots may use your site in three short steps. Until then, the recommended preset is on: AI training bots are blocked, AI search is allowed."
+msgstr ""
+
+#: includes/admin/class-admin.php:681 includes/admin/views/notices.php:27
+msgid "Start setup"
+msgstr ""
+
+#: includes/admin/class-admin.php:682 includes/admin/views/notices.php:28
+#: includes/admin/views/tab-setup.php:122
+msgid "Skip setup"
+msgstr ""
+
+#: includes/admin/class-admin.php:753 includes/admin/views/header.php:23
+msgid "PRO"
+msgstr "PRO"
+
+#: includes/admin/views/bot-row.php:40
+msgid "New"
+msgstr ""
+
+#: includes/admin/views/bot-row.php:44
+msgctxt "link to the company page about a bot"
+msgid "About"
+msgstr ""
+
+#. translators: %s: bot user agent, e.g. GPTBot.
+#: includes/admin/views/bot-row.php:48
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+#: includes/admin/views/bot-row.php:57
+msgid "Remove"
+msgstr "제거"
+
+#: includes/admin/views/bot-row.php:61 includes/admin/views/tab-bots.php:123
+msgid "Added by you"
+msgstr "직접 추가함"
+
+#: includes/admin/views/dashboard-widget.php:18
+msgid "On"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:19
+msgid "Off"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:21
+msgid "Content Signals"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:22
+msgid "TDMRep"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:23
+msgid "noai tags"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:24
+msgid "ai.txt"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:31
+#: includes/admin/views/tab-bots.php:63
+msgid "AI bots blocked"
+msgstr "차단된 AI 봇"
+
+#: includes/admin/views/dashboard-widget.php:35
+#: includes/admin/views/tab-bots.php:67
+msgid "AI bots allowed"
+msgstr "허용된 AI 봇"
+
+#: includes/admin/views/dashboard-widget.php:44
+#: includes/admin/views/tab-bots.php:104
+msgid "Custom rules: you changed individual bots."
+msgstr "사용자 지정 규칙: 개별 봇을 변경했습니다."
+
+#: includes/admin/views/dashboard-widget.php:55
+#: includes/admin/views/tab-bots.php:71
+msgid "robots.txt rules"
+msgstr "robots.txt 규칙"
+
+#. translators: %d: number of problems found.
+#: includes/admin/views/dashboard-widget.php:62
+#: includes/admin/views/tab-bots.php:78
+#, php-format
+msgid "Active, %d conflict found"
+msgid_plural "Active, %d conflicts found"
+msgstr[0] "활성, 충돌 %d개 발견"
+
+#: includes/admin/views/dashboard-widget.php:69
+#: includes/admin/views/tab-bots.php:85
+msgid "Active, no conflicts"
+msgstr "활성, 충돌 없음"
+
+#: includes/admin/views/dashboard-widget.php:78
+#: includes/admin/views/tab-bots.php:279 includes/admin/views/tab-bots.php:323
+#: includes/admin/views/tab-llms.php:92
+msgid "View file"
+msgstr "파일 보기"
+
+#: includes/admin/views/dashboard-widget.php:79
+#: includes/admin/views/dashboard-widget.php:93
+#: includes/admin/views/header.php:37 includes/admin/views/tab-bots.php:280
+#: includes/admin/views/tab-bots.php:324 includes/admin/views/tab-bots.php:344
+#: includes/admin/views/tab-llms.php:93 includes/admin/views/tab-llms.php:294
+#: includes/admin/views/tab-log.php:25
+#: includes/admin/views/tab-settings.php:124
+msgid "(opens in a new tab)"
+msgstr "(새 탭에서 열림)"
+
+#: includes/admin/views/dashboard-widget.php:85
+#: includes/class-site-health.php:56
+msgid "Manage AI bot access"
+msgstr "AI 봇 접근 관리"
+
+#: includes/admin/views/dashboard-widget.php:90
+#: includes/admin/views/tab-log.php:14
+msgid "robots.txt is a request, not a lock. The visit log shows which bots actually read your pages and whether they respected your rules."
+msgstr "robots.txt는 자물쇠가 아니라 요청입니다. 방문 로그는 어떤 봇이 실제로 페이지를 읽었는지, 규칙을 지켰는지 보여줍니다."
+
+#: includes/admin/views/dashboard-widget.php:92
+#: includes/admin/views/tab-settings.php:123
+msgid "Learn about Pro"
+msgstr "Pro 알아보기"
+
+#. translators: %s: plugin version, e.g. 1.0.
+#: includes/admin/views/header.php:28
+#, php-format
+msgid "Free %s"
+msgstr "무료 %s"
+
+#: includes/admin/views/header.php:36 includes/admin/views/tab-log.php:24
+msgid "Upgrade to Pro"
+msgstr "Pro로 업그레이드"
+
+#: includes/admin/views/header.php:44
+msgid "Set up BotGate"
+msgstr ""
+
+#: includes/admin/views/header.php:46
+msgid "BotGate sections"
+msgstr "BotGate 섹션"
+
+#: includes/admin/views/notices.php:19
+msgid "Settings reset to their defaults. The recommended preset is active."
+msgstr ""
+
+#: includes/admin/views/notices.php:38
+msgid "Review the bots"
+msgstr ""
+
+#: includes/admin/views/notices.php:40
+msgid "Dismiss"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:35 includes/class-robots.php:185
+msgid "Search results"
+msgstr "검색 결과"
+
+#: includes/admin/views/tab-bots.php:36
+msgid "AI answers"
+msgstr "AI 답변"
+
+#: includes/admin/views/tab-bots.php:37 includes/class-bot-list.php:312
+msgid "AI training"
+msgstr "AI 학습"
+
+#: includes/admin/views/tab-bots.php:40
+msgid "Yes"
+msgstr "예"
+
+#: includes/admin/views/tab-bots.php:41
+msgid "No"
+msgstr "아니요"
+
+#: includes/admin/views/tab-bots.php:42
+msgid "Not set"
+msgstr "설정 안 함"
+
+#: includes/admin/views/tab-bots.php:52
+msgid "Your robots.txt rules may not reach AI crawlers:"
+msgstr "robots.txt 규칙이 AI 크롤러에 전달되지 않을 수 있습니다:"
+
+#: includes/admin/views/tab-bots.php:93 includes/admin/views/tab-setup.php:41
+msgid "Quick presets"
+msgstr "빠른 프리셋"
+
+#: includes/admin/views/tab-bots.php:94
+msgid "Pick a starting point, then fine-tune any bot below."
+msgstr "시작점을 선택한 다음 아래에서 봇을 개별적으로 조정하세요."
+
+#: includes/admin/views/tab-bots.php:109
+msgid "AI crawlers"
+msgstr "AI 크롤러"
+
+#: includes/admin/views/tab-bots.php:113
+msgid "Search"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:117 includes/admin/views/tab-bots.php:155
+msgid "Company"
+msgstr "회사"
+
+#: includes/admin/views/tab-bots.php:119
+msgid "All companies"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:127 includes/admin/views/tab-bots.php:156
+#: includes/admin/views/tab-bots.php:206
+msgid "Purpose"
+msgstr "목적"
+
+#: includes/admin/views/tab-bots.php:129
+msgid "All purposes"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:136 includes/admin/views/tab-bots.php:157
+msgid "Access"
+msgstr "접근"
+
+#: includes/admin/views/tab-bots.php:138
+msgid "Any access"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:146
+msgid "Block all shown"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:147
+msgid "Allow all shown"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:181
+msgid "No bots match these filters."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:199
+msgid "Add a bot"
+msgstr "봇 추가"
+
+#: includes/admin/views/tab-bots.php:202
+msgid "User agent"
+msgstr "사용자 에이전트"
+
+#: includes/admin/views/tab-bots.php:213
+msgid "Add bot"
+msgstr "봇 추가"
+
+#: includes/admin/views/tab-bots.php:215
+msgid "Bots you add follow the presets, based on their purpose."
+msgstr "추가한 봇은 목적에 따라 프리셋을 따릅니다."
+
+#: includes/admin/views/tab-bots.php:221
+msgid "Folder rules"
+msgstr "폴더 규칙"
+
+#: includes/admin/views/tab-bots.php:223
+msgid "Keep the allowed AI bots out of"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:237
+msgid "Folders the allowed AI bots may not crawl"
+msgstr "허용된 AI 봇이 크롤링할 수 없는 폴더"
+
+#: includes/admin/views/tab-bots.php:239
+msgid "One path per line, such as /members/. Blocked bots stay blocked everywhere."
+msgstr "한 줄에 경로 하나씩 입력하세요(예: /members/). 차단된 봇은 모든 곳에서 계속 차단됩니다."
+
+#: includes/admin/views/tab-bots.php:244
+msgid "AI usage signals"
+msgstr "AI 사용 신호"
+
+#: includes/admin/views/tab-bots.php:248 includes/admin/views/tab-setup.php:61
+msgid "Add Content Signals to robots.txt"
+msgstr "robots.txt에 Content Signals 추가"
+
+#: includes/admin/views/tab-bots.php:250
+msgid "Tells every crawler how your content may be used. Crawlers are not required to follow them."
+msgstr "모든 크롤러에게 콘텐츠를 어떻게 사용할 수 있는지 알립니다. 크롤러가 반드시 따라야 하는 것은 아닙니다."
+
+#: includes/admin/views/tab-bots.php:268 includes/admin/views/tab-setup.php:67
+msgid "Reserve text and data mining rights (TDMRep)"
+msgstr "텍스트 및 데이터 마이닝 권리 유보(TDMRep)"
+
+#: includes/admin/views/tab-bots.php:270 includes/admin/views/tab-setup.php:69
+msgid "Publishes /.well-known/tdmrep.json and adds a tdm-reservation tag to every page, the opt-out format for text and data mining used in the EU."
+msgstr "/.well-known/tdmrep.json을 게시하고 모든 페이지에 tdm-reservation 태그를 추가합니다. EU에서 사용하는 텍스트 및 데이터 마이닝 거부 형식입니다."
+
+#: includes/admin/views/tab-bots.php:272
+msgid "Policy URL (optional)"
+msgstr "정책 URL(선택 사항)"
+
+#: includes/admin/views/tab-bots.php:274
+msgid "A page that explains how others can license your content."
+msgstr "다른 사람이 콘텐츠 라이선스를 받는 방법을 설명하는 페이지입니다."
+
+#: includes/admin/views/tab-bots.php:288
+msgid "noai and noimageai tags"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:291
+msgid "Ask AI tools not to use your pages (noai)"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:295
+msgid "Ask AI tools not to use your images (noimageai)"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:297 includes/admin/views/tab-setup.php:75
+msgid "Adds a robots meta tag and an X-Robots-Tag header to every page. They are not an official standard and few crawlers follow them, so keep your robots.txt rules too."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:304
+msgid "Publish ai.txt"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:306
+msgid "Publishes /ai.txt in the format of Spawning's ai.txt generator, which lists the types of files AI may not be trained on. Few AI companies read it."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:308
+msgid "File types AI may not train on"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:319
+msgid "An ai.txt file exists in your site root and is served instead of this one. Delete or rename it to let BotGate serve ai.txt."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:333
+msgid "robots.txt preview"
+msgstr "robots.txt 미리보기"
+
+#: includes/admin/views/tab-bots.php:334
+msgid "These rules are added to your virtual robots.txt."
+msgstr "이 규칙은 가상 robots.txt에 추가됩니다."
+
+#: includes/admin/views/tab-bots.php:337
+msgid "Copy"
+msgstr "복사"
+
+#: includes/admin/views/tab-bots.php:338
+msgid "Download"
+msgstr "다운로드"
+
+#: includes/admin/views/tab-bots.php:343
+msgid "View live robots.txt"
+msgstr "현재 robots.txt 보기"
+
+#: includes/admin/views/tab-bots.php:349
+#: includes/admin/views/tab-settings.php:46
+msgid "Save changes"
+msgstr "변경 사항 저장"
+
+#: includes/admin/views/tab-bots.php:353
+msgid "Some bots ignore robots.txt."
+msgstr "일부 봇은 robots.txt를 무시합니다."
+
+#: includes/admin/views/tab-bots.php:354
+msgid "Pro adds server-level blocking."
+msgstr "Pro는 서버 수준 차단을 추가합니다."
+
+#: includes/admin/views/tab-bots.php:359
+msgid "Test a URL"
+msgstr "URL 테스트"
+
+#: includes/admin/views/tab-bots.php:360
+msgid "Checks your saved robots.txt, the file crawlers read."
+msgstr "크롤러가 읽는 파일인 저장된 robots.txt를 확인합니다."
+
+#: includes/admin/views/tab-bots.php:364
+msgid "All bots"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:371
+msgid "Page URL"
+msgstr "페이지 URL"
+
+#: includes/admin/views/tab-bots.php:374
+msgid "Test"
+msgstr "테스트"
+
+#: includes/admin/views/tab-bots.php:380
+msgid "Check your live robots.txt"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:381
+msgid "Downloads your public robots.txt the way a crawler does, to catch a CDN, host or cache that serves something else. The request goes to your own site only."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:382
+msgid "Check now"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:74
+msgid "A physical llms.txt file is being served instead"
+msgstr "대신 실제 llms.txt 파일이 제공되고 있습니다"
+
+#: includes/admin/views/tab-llms.php:75
+msgid "An llms.txt file exists in your site root and overrides the generated one. Delete or rename it to let BotGate serve llms.txt."
+msgstr "사이트 루트에 llms.txt 파일이 있어 생성된 파일보다 우선합니다. BotGate가 llms.txt를 제공할 수 있도록 파일을 삭제하거나 이름을 바꾸세요."
+
+#: includes/admin/views/tab-llms.php:77
+msgid "Your llms.txt is live"
+msgstr "llms.txt가 게시되었습니다"
+
+#. translators: %s: llms.txt URL without the scheme.
+#: includes/admin/views/tab-llms.php:83
+#, php-format
+msgid "Served at %s · regenerates when you publish or update content"
+msgstr "%s에서 제공 · 콘텐츠를 발행하거나 업데이트하면 다시 생성됩니다"
+
+#: includes/admin/views/tab-llms.php:105
+msgid "Site summary"
+msgstr "사이트 요약"
+
+#: includes/admin/views/tab-llms.php:108
+msgid "Site name"
+msgstr "사이트 이름"
+
+#: includes/admin/views/tab-llms.php:113 includes/admin/views/tab-setup.php:88
+msgid "Short description for AI tools"
+msgstr "AI 도구용 짧은 설명"
+
+#: includes/admin/views/tab-llms.php:116 includes/admin/views/tab-setup.php:90
+msgid "Keep it under 300 characters."
+msgstr "300자 이내로 작성하세요."
+
+#: includes/admin/views/tab-llms.php:123
+msgid "Content to include"
+msgstr "포함할 콘텐츠"
+
+#: includes/admin/views/tab-llms.php:126 includes/admin/views/tab-setup.php:94
+#: includes/class-llms.php:252 includes/class-llms.php:430
+msgid "Pages"
+msgstr "페이지"
+
+#: includes/admin/views/tab-llms.php:135 includes/admin/views/tab-setup.php:106
+#: includes/class-llms.php:255
+msgid "(no title)"
+msgstr "(제목 없음)"
+
+#: includes/admin/views/tab-llms.php:145
+msgid "(password protected, never included)"
+msgstr "(비밀번호로 보호됨, 포함되지 않음)"
+
+#: includes/admin/views/tab-llms.php:152 includes/admin/views/tab-setup.php:111
+msgid "No published pages yet."
+msgstr "아직 발행된 페이지가 없습니다."
+
+#: includes/admin/views/tab-llms.php:157
+msgid "Post categories"
+msgstr "글 카테고리"
+
+#. translators: %d: number of posts listed per category.
+#: includes/admin/views/tab-llms.php:163
+#, php-format
+msgid "Lists the latest %d post from each selected category."
+msgid_plural "Lists the latest %d posts from each selected category."
+msgstr[0] "선택한 각 카테고리에서 최신 글 %d개를 표시합니다."
+
+#: includes/admin/views/tab-llms.php:184
+msgid "Also list the selected categories themselves, with their descriptions, in a Categories section"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:187
+msgid "No categories yet."
+msgstr "아직 카테고리가 없습니다."
+
+#: includes/admin/views/tab-llms.php:193
+msgid "Other content types"
+msgstr "기타 콘텐츠 유형"
+
+#. translators: %d: number of items listed per content type.
+#: includes/admin/views/tab-llms.php:199
+#, php-format
+msgid "Lists the latest %d item of each selected type."
+msgid_plural "Lists the latest %d items of each selected type."
+msgstr[0] "선택한 각 유형에서 최신 항목 %d개를 표시합니다."
+
+#: includes/admin/views/tab-llms.php:217
+msgid "Each link shows the meta description from your SEO plugin, or the excerpt when there is none."
+msgstr "각 링크에는 SEO 플러그인의 메타 설명이 표시되며, 없으면 요약이 표시됩니다."
+
+#: includes/admin/views/tab-llms.php:223
+msgid "Never include password-protected or private content"
+msgstr "비밀번호로 보호된 콘텐츠나 비공개 콘텐츠는 절대 포함하지 않음"
+
+#: includes/admin/views/tab-llms.php:225
+msgid "Always on. Drafts, private and password-protected content are never listed."
+msgstr "항상 켜져 있습니다. 임시글, 비공개 콘텐츠, 비밀번호로 보호된 콘텐츠는 목록에 포함되지 않습니다."
+
+#: includes/admin/views/tab-llms.php:229
+msgid "Section order and headings"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:230
+msgid "Sections appear in llms.txt in this order. Type a heading to rename a section, or leave it empty to keep the default."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:245
+msgid "Pick pages, categories or content types above to add sections."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:246
+msgid "Your extra links always come last, under \"Optional\"."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:262
+msgid "Leave out"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:264
+msgid "Posts and pages to leave out of llms.txt"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:266
+msgid "One URL or post ID per line. They are left out even when their page, category or content type is selected."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:272
+msgid "Languages"
+msgstr ""
+
+#. translators: %s: multilingual plugin name, Polylang or WPML.
+#: includes/admin/views/tab-llms.php:280
+#, php-format
+msgid "Publish an llms.txt for each language in %s"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:287
+msgid "/llms.txt lists your default language and links to the others, such as /fr/llms.txt. Each file lists the translations of the content you pick here."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:304
+msgid "Extra links"
+msgstr "추가 링크"
+
+#: includes/admin/views/tab-llms.php:306
+msgid "One link per line: Title | URL | optional description"
+msgstr "한 줄에 링크 하나: 제목 | URL | 선택 설명"
+
+#: includes/admin/views/tab-llms.php:308
+msgid "Listed under the \"Optional\" heading, which AI tools may skip when they need a shorter context."
+msgstr "\"Optional\" 제목 아래에 나열되며, AI 도구는 더 짧은 컨텍스트가 필요할 때 이 부분을 건너뛸 수 있습니다."
+
+#: includes/admin/views/tab-llms.php:313
+msgid "Save and regenerate"
+msgstr "저장하고 다시 생성"
+
+#: includes/admin/views/tab-llms.php:316
+msgid "Need the full-content llms-full.txt? Available in Pro."
+msgstr "전체 콘텐츠가 담긴 llms-full.txt가 필요하신가요? Pro에서 사용할 수 있습니다."
+
+#: includes/admin/views/tab-llms.php:324
+msgid "Preview"
+msgstr "미리보기"
+
+#: includes/admin/views/tab-llms.php:325
+msgid "Exactly what AI tools will read"
+msgstr "AI 도구가 읽게 될 내용 그대로"
+
+#: includes/admin/views/tab-log.php:13
+msgid "See which AI bots visit your site"
+msgstr "어떤 AI 봇이 사이트를 방문하는지 확인하세요"
+
+#: includes/admin/views/tab-log.php:16
+msgid "Log of AI bot requests with time, page and result, for 24 hours, 7 days or 30 days"
+msgstr "시간, 페이지, 결과가 포함된 AI 봇 요청 로그 (24시간, 7일 또는 30일)"
+
+#: includes/admin/views/tab-log.php:17
+msgid "Chart of requests per bot, blocked and allowed"
+msgstr "봇별 요청 차트 (차단 및 허용)"
+
+#: includes/admin/views/tab-log.php:18
+msgid "Server-level blocking (HTTP 403) for bots that ignore robots.txt"
+msgstr "robots.txt를 무시하는 봇에 대한 서버 수준 차단 (HTTP 403)"
+
+#: includes/admin/views/tab-log.php:19
+msgid "Alerts for new bots that are not on the known list"
+msgstr "알려진 목록에 없는 새 봇에 대한 알림"
+
+#: includes/admin/views/tab-log.php:20
+msgid "CSV export, with IP addresses hashed for privacy"
+msgstr "개인정보 보호를 위해 IP 주소를 해시 처리한 CSV 내보내기"
+
+#: includes/admin/views/tab-settings.php:21
+msgid "General"
+msgstr "일반"
+
+#: includes/admin/views/tab-settings.php:25
+msgid "Show a warning if a physical robots.txt exists"
+msgstr "실제 robots.txt가 있으면 경고 표시"
+
+#: includes/admin/views/tab-settings.php:27
+msgid "A robots.txt file in your site root overrides the rules BotGate adds."
+msgstr "사이트 루트에 있는 robots.txt 파일은 BotGate가 추가하는 규칙보다 우선합니다."
+
+#: includes/admin/views/tab-settings.php:31
+msgid "Delete all data on uninstall"
+msgstr "제거 시 모든 데이터 삭제"
+
+#: includes/admin/views/tab-settings.php:33
+msgid "Removes BotGate settings and cached files when you delete the plugin."
+msgstr "플러그인을 삭제할 때 BotGate 설정과 캐시 파일을 제거합니다."
+
+#: includes/admin/views/tab-settings.php:47
+msgid "Run the setup wizard again"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:52
+msgid "Recent changes"
+msgstr ""
+
+#. translators: %d: number of changes kept.
+#: includes/admin/views/tab-settings.php:59
+#, php-format
+msgid "The last %d changes to BotGate settings, from this screen, WP-CLI or the REST API."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:69
+msgid "When"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:70
+msgid "Who"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:71
+msgid "What changed"
+msgstr ""
+
+#. translators: %s: time since the change, e.g. "5 mins".
+#: includes/admin/views/tab-settings.php:81
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:99
+msgid "No changes yet. Changes saved from now on are listed here."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:104
+msgid "Reset settings"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:105
+msgid "Puts every BotGate setting back to its default: the recommended preset, no bots or folder rules of your own, usage signals off, and an llms.txt with only your site name and description."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:109
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:115
+msgid "More settings in Pro"
+msgstr "Pro의 추가 설정"
+
+#: includes/admin/views/tab-settings.php:117
+msgid "Email alerts when an unknown bot crosses a request threshold"
+msgstr "알 수 없는 봇이 요청 임계값을 넘으면 이메일 알림"
+
+#: includes/admin/views/tab-settings.php:118
+msgid "Visit log retention of 7, 30 or 90 days"
+msgstr "방문 로그 보관 기간 7일, 30일 또는 90일"
+
+#: includes/admin/views/tab-settings.php:119
+msgid "Block IP ranges for bots that fake their user agent"
+msgstr "사용자 에이전트를 위조하는 봇의 IP 범위 차단"
+
+#: includes/admin/views/tab-settings.php:120
+msgid "Import and export settings as JSON"
+msgstr "설정을 JSON으로 가져오기 및 내보내기"
+
+#: includes/admin/views/tab-setup.php:38
+msgid "How may AI bots use your site?"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:39
+msgid "You can change any bot later on the AI Bots screen."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:51 includes/admin/views/tab-setup.php:79
+msgid "Next"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:56
+msgid "Tell crawlers how your content may be used"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:57
+msgid "These signals state your terms to every crawler, not only the bots BotGate lists."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:63
+msgid "Uses the values that match your choice in step 1. Crawlers are not required to follow them."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:73
+msgid "Add noai and noimageai tags to every page"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:78 includes/admin/views/tab-setup.php:116
+msgid "Back"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:84
+msgid "Help AI tools understand your site"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:85
+msgid "BotGate publishes llms.txt, a short guide to your site for AI tools. Describe your site and pick the pages it should list."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:117
+msgid "Finish setup"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:124
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-aitxt.php:89
+msgid "Text and documents"
+msgstr ""
+
+#: includes/class-aitxt.php:90
+msgid "Images"
+msgstr ""
+
+#: includes/class-aitxt.php:91
+msgid "Audio"
+msgstr ""
+
+#: includes/class-aitxt.php:92
+msgid "Video"
+msgstr ""
+
+#: includes/class-aitxt.php:93
+msgid "Code"
+msgstr ""
+
+#: includes/class-bot-list.php:308
+msgid "AI search"
+msgstr "AI 검색"
+
+#: includes/class-bot-list.php:310
+msgid "User request"
+msgstr "사용자 요청"
+
+#: includes/class-bot-list.php:324
+msgid "Block training, allow search"
+msgstr "학습 차단, 검색 허용"
+
+#: includes/class-bot-list.php:325
+msgid "Recommended. Stay visible in AI search without feeding model training."
+msgstr "권장. 모델 학습에 콘텐츠를 제공하지 않으면서 AI 검색에는 계속 노출됩니다."
+
+#: includes/class-bot-list.php:328
+msgid "Block all AI bots"
+msgstr "모든 AI 봇 차단"
+
+#: includes/class-bot-list.php:329
+msgid "Keep every known AI crawler out of your content."
+msgstr "알려진 모든 AI 크롤러가 콘텐츠에 접근하지 못하게 합니다."
+
+#: includes/class-bot-list.php:332
+msgid "Allow all AI bots"
+msgstr "모든 AI 봇 허용"
+
+#: includes/class-bot-list.php:333
+msgid "Let every known AI crawler read your site."
+msgstr "알려진 모든 AI 크롤러가 사이트를 읽을 수 있게 합니다."
+
+#. translators: %s: preset name, e.g. "Block training, allow search".
+#: includes/class-history.php:229
+#, php-format
+msgid "Applied the preset \"%s\""
+msgstr ""
+
+#: includes/class-history.php:231
+msgid "Switched to custom rules"
+msgstr ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:236
+#, php-format
+msgid "Blocked %s"
+msgstr ""
+
+#. translators: %d: number of bots.
+#: includes/class-history.php:238
+#, php-format
+msgid "Blocked %d bot"
+msgid_plural "Blocked %d bots"
+msgstr[0] ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:244
+#, php-format
+msgid "Allowed %s"
+msgstr ""
+
+#. translators: %d: number of bots.
+#: includes/class-history.php:246
+#, php-format
+msgid "Allowed %d bot"
+msgid_plural "Allowed %d bots"
+msgstr[0] ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:250
+#, php-format
+msgid "Added %s to the bot list"
+msgstr ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:253
+#, php-format
+msgid "Removed %s from the bot list"
+msgstr ""
+
+#: includes/class-history.php:255
+msgid "Changed the folder rules"
+msgstr ""
+
+#: includes/class-history.php:258
+msgid "Turned on Content Signals"
+msgstr ""
+
+#: includes/class-history.php:260
+msgid "Changed the Content Signals"
+msgstr ""
+
+#: includes/class-history.php:260
+msgid "Turned off Content Signals"
+msgstr ""
+
+#: includes/class-history.php:263
+msgid "Turned on the TDMRep reservation"
+msgstr ""
+
+#: includes/class-history.php:265
+msgid "Changed the TDMRep policy URL"
+msgstr ""
+
+#: includes/class-history.php:265
+msgid "Turned off the TDMRep reservation"
+msgstr ""
+
+#: includes/class-history.php:268
+msgid "Turned on ai.txt"
+msgstr ""
+
+#: includes/class-history.php:270
+msgid "Changed the ai.txt file types"
+msgstr ""
+
+#: includes/class-history.php:270
+msgid "Turned off ai.txt"
+msgstr ""
+
+#: includes/class-history.php:272
+msgid "Changed the noai and noimageai tags"
+msgstr ""
+
+#: includes/class-history.php:274
+msgid "Changed the llms.txt content"
+msgstr ""
+
+#: includes/class-history.php:276
+msgid "Changed the general settings"
+msgstr ""
+
+#: includes/class-history.php:278
+msgid "Finished the setup wizard"
+msgstr ""
+
+#: includes/class-history.php:280
+msgid "Reset all settings to their defaults"
+msgstr ""
+
+#: includes/class-history.php:282
+msgid "Changed other settings"
+msgstr ""
+
+#: includes/class-history.php:313
+msgid "Unknown user"
+msgstr ""
+
+#. translators: %s: user display name.
+#: includes/class-history.php:316
+#, php-format
+msgid "%s (REST API)"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-live-check.php:58
+#, php-format
+msgid "Could not load your live robots.txt: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code, e.g. 404.
+#: includes/class-live-check.php:72
+#, php-format
+msgid "Your live robots.txt answered with HTTP status %d instead of the file."
+msgstr ""
+
+#: includes/class-live-check.php:98
+msgid "BotGate's rules are missing from your live robots.txt. A physical robots.txt file, your host or a CDN may be serving a different file."
+msgstr ""
+
+#: includes/class-live-check.php:100
+msgid "Your live robots.txt has older BotGate rules. A cache or CDN may be serving an old copy: clear it, or wait for it to expire."
+msgstr ""
+
+#: includes/class-live-check.php:102
+msgid "Your live robots.txt has BotGate's current rules."
+msgstr ""
+
+#: includes/class-live-check.php:112
+#, php-format
+msgid "Your live robots.txt has %d line that WordPress did not add, for example from a CDN such as Cloudflare's managed robots.txt:"
+msgid_plural "Your live robots.txt has %d lines that WordPress did not add, for example from a CDN such as Cloudflare's managed robots.txt:"
+msgstr[0] ""
+
+#. translators: %s: list of bot user agents, e.g. "GPTBot, CCBot".
+#: includes/class-live-check.php:129 includes/class-robots.php:351
+#, php-format
+msgid "Other rules in your robots.txt also name %s. Crawlers combine every group that names them, so those rules can override what you set in BotGate."
+msgstr ""
+
+#: includes/class-llms.php:253 includes/class-llms.php:434
+msgid "Categories"
+msgstr ""
+
+#: includes/class-llms.php:254
+msgid "Other languages"
+msgstr ""
+
+#. translators: 1: bot user agent, e.g. GPTBot. 2: "blocked" or "allowed".
+#: includes/class-new-bots.php:73
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-new-bots.php:75
+msgid "allowed"
+msgstr ""
+
+#: includes/class-new-bots.php:75
+msgid "blocked"
+msgstr ""
+
+#. translators: %s: preset name, e.g. "Block training, allow search".
+#: includes/class-new-bots.php:82
+#, php-format
+msgid "They follow your preset, \"%s\"."
+msgstr ""
+
+#: includes/class-new-bots.php:84
+msgid "They use the recommended setting: AI training bots are blocked, the others are allowed."
+msgstr ""
+
+#. translators: 1: number of bots. 2: list of bots with their access, e.g. "GPTBot (blocked), OAI-SearchBot (allowed)".
+#: includes/class-new-bots.php:89
+#, php-format
+msgid "This BotGate update added %1$d AI bot: %2$s."
+msgid_plural "This BotGate update added %1$d AI bots: %2$s."
+msgstr[0] ""
+
+#: includes/class-rest.php:173
+msgid "Send the settings to change as JSON."
+msgstr ""
+
+#. translators: %s: bot user agent.
+#: includes/class-rest.php:214
+#, php-format
+msgid "Unknown bot: %s."
+msgstr ""
+
+#: includes/class-rest.php:239 includes/class-robots-tester.php:208
+msgid "Enter a page on this site, such as /about/."
+msgstr "이 사이트의 페이지를 입력하세요(예: /about/)."
+
+#: includes/class-robots.php:177
+msgid "Media uploads"
+msgstr ""
+
+#: includes/class-robots.php:181
+msgid "RSS feeds"
+msgstr ""
+
+#: includes/class-robots.php:189
+msgid "REST API"
+msgstr ""
+
+#: includes/class-robots.php:324
+msgid "A physical robots.txt file exists in your site root. It overrides the virtual robots.txt, so BotGate rules are not served. Delete or rename the file to let BotGate manage your rules."
+msgstr "사이트 루트에 실제 robots.txt 파일이 있습니다. 이 파일이 가상 robots.txt보다 우선하므로 BotGate 규칙이 제공되지 않습니다. BotGate가 규칙을 관리할 수 있도록 파일을 삭제하거나 이름을 바꾸세요."
+
+#. translators: %s: where to find the editor, e.g. "Yoast SEO → Tools → File editor".
+#: includes/class-robots.php:327
+#, php-format
+msgid "Your SEO plugin can edit this file: %s."
+msgstr ""
+
+#: includes/class-robots.php:340
+msgid "Another plugin or your theme changes robots.txt after BotGate and removes its rules, so AI crawlers never see them."
+msgstr ""
+
+#. translators: %s: where to find the editor, e.g. "Rank Math SEO → General Settings → Edit robots.txt".
+#: includes/class-robots.php:356
+#, php-format
+msgid "Check the robots.txt editor in your SEO plugin: %s."
+msgstr ""
+
+#: includes/class-robots.php:367
+msgid "Your site is set to discourage search engines (Settings → Reading). All crawlers are told to stay away, including AI search bots you allow."
+msgstr "사이트가 검색 엔진을 차단하도록 설정되어 있습니다 (설정 → 읽기). 허용한 AI 검색 봇을 포함해 모든 크롤러에게 접근하지 말라고 요청합니다."
+
+#: includes/class-robots.php:375
+msgid "Your site lives in a subdirectory. Crawlers only read robots.txt from the root of the domain, so rules served by WordPress are ignored."
+msgstr "사이트가 하위 디렉터리에 있습니다. 크롤러는 도메인 루트의 robots.txt만 읽으므로 워드프레스가 제공하는 규칙은 무시됩니다."
+
+#: includes/class-robots.php:382
+msgid "Plain permalinks are enabled. Many servers only route /robots.txt and /llms.txt to WordPress when pretty permalinks are on (Settings → Permalinks)."
+msgstr "기본 고유주소가 사용 중입니다. 많은 서버는 기본이 아닌 고유주소를 사용할 때만 /robots.txt와 /llms.txt를 워드프레스로 전달합니다 (설정 → 고유주소)."
+
+#: includes/class-site-health.php:30
+msgid "BotGate robots.txt rules"
+msgstr "robots.txt의 BotGate 규칙"
+
+#: includes/class-site-health.php:46
+msgid "BotGate AI crawler rules are active in robots.txt"
+msgstr "BotGate AI 크롤러 규칙이 robots.txt에서 활성화되어 있습니다"
+
+#: includes/class-site-health.php:52
+msgid "No conflicts found. Your AI crawler rules are served in the virtual robots.txt."
+msgstr "충돌이 없습니다. AI 크롤러 규칙이 가상 robots.txt에서 제공되고 있습니다."
+
+#: includes/class-site-health.php:66
+msgid "BotGate robots.txt rules may not reach AI crawlers"
+msgstr "robots.txt의 BotGate 규칙이 AI 크롤러에 전달되지 않을 수 있습니다"
+
+#: includes/class-site-health.php:73
+msgid "BotGate found settings that affect your robots.txt:"
+msgstr "BotGate가 robots.txt에 영향을 주는 설정을 발견했습니다:"

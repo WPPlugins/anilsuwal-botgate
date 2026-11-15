@@ -1,0 +1,1302 @@
+# Copyright (C) 2026 Anil Suwal
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: BotGate – AI Crawler Control 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/anilsuwal-botgate/\n"
+"POT-Creation-Date: 2026-11-14T16:36:43+00:00\n"
+"PO-Revision-Date: 2026-10-31 07:08+0000\n"
+"Last-Translator: Anil Suwal\n"
+"Language-Team: Slovak\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: anilsuwal-botgate\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: botgate.php
+msgid "BotGate – AI Crawler Control"
+msgstr "BotGate – Správa AI crawlerov"
+
+#. Description of the plugin
+#: botgate.php
+msgid "Control which AI bots can read your content through robots.txt rules, and publish an llms.txt file for AI search tools."
+msgstr "Pomocou pravidiel v robots.txt určte, ktoré AI boty môžu čítať váš obsah, a zverejnite súbor llms.txt pre vyhľadávacie nástroje s AI."
+
+#. Author of the plugin
+#: botgate.php
+msgid "Anil Suwal"
+msgstr "Anil Suwal"
+
+#: includes/admin/class-admin.php:68 includes/admin/views/header.php:21
+#: includes/class-site-health.php:49
+msgid "BotGate"
+msgstr "BotGate"
+
+#: includes/admin/class-admin.php:103 includes/admin/class-admin.php:129
+msgid "Settings"
+msgstr "Nastavenia"
+
+#: includes/admin/class-admin.php:117
+msgid "AI Bots"
+msgstr "AI boty"
+
+#: includes/admin/class-admin.php:121
+#: includes/admin/views/dashboard-widget.php:76
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: includes/admin/class-admin.php:125
+msgid "Visit log"
+msgstr "Záznam návštev"
+
+#: includes/admin/class-admin.php:224 includes/admin/views/bot-row.php:77
+#: includes/admin/views/tab-bots.php:139
+msgid "Allowed"
+msgstr "Povolené"
+
+#: includes/admin/class-admin.php:225 includes/admin/views/bot-row.php:77
+#: includes/admin/views/tab-bots.php:140
+msgid "Blocked"
+msgstr "Blokované"
+
+#. translators: %d: number of characters typed.
+#: includes/admin/class-admin.php:227
+#, php-format
+msgid "%d / 300 characters"
+msgstr "%d / 300 znakov"
+
+#: includes/admin/class-admin.php:228
+msgid "Could not refresh the preview. Your settings are not affected."
+msgstr "Náhľad sa nepodarilo obnoviť. Vaše nastavenia zostávajú bez zmeny."
+
+#: includes/admin/class-admin.php:229
+msgid "You have unsaved changes."
+msgstr "Máte neuložené zmeny."
+
+#: includes/admin/class-admin.php:230
+msgid "Enter a user agent, such as ExampleBot."
+msgstr "Zadajte user agent, napríklad ExampleBot."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:232
+#, php-format
+msgid "%s is already in the list."
+msgstr "%s už je v zozname."
+
+#. translators: %d: maximum number of bots.
+#: includes/admin/class-admin.php:234
+#, php-format
+msgid "You can add up to %d bots."
+msgstr "Môžete pridať najviac %d botov."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:236
+#, php-format
+msgid "%s added. Save changes to update robots.txt."
+msgstr "%s pridaný. Uložte zmeny, aby sa robots.txt aktualizoval."
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#. translators: %s: bot user agent, e.g. GPTBot.
+#: includes/admin/class-admin.php:238 includes/admin/views/bot-row.php:25
+#, php-format
+msgid "Allow %s"
+msgstr "Povoliť %s"
+
+#. translators: %s: bot user agent, e.g. ExampleBot.
+#: includes/admin/class-admin.php:240 includes/admin/views/bot-row.php:27
+#, php-format
+msgid "Remove %s"
+msgstr "Odstrániť %s"
+
+#: includes/admin/class-admin.php:241
+msgid "Rules copied."
+msgstr "Pravidlá skopírované."
+
+#: includes/admin/class-admin.php:242
+msgid "Could not copy. Select the rules and copy them by hand."
+msgstr "Kopírovanie zlyhalo. Označte pravidlá a skopírujte ich ručne."
+
+#. translators: %s: robots.txt rule, e.g. "Disallow: /members/".
+#: includes/admin/class-admin.php:244
+#, php-format
+msgid "Allowed by %s"
+msgstr "Povolené pravidlom %s"
+
+#. translators: %s: robots.txt rule, e.g. "Disallow: /members/".
+#: includes/admin/class-admin.php:246
+#, php-format
+msgid "Blocked by %s"
+msgstr "Blokované pravidlom %s"
+
+#: includes/admin/class-admin.php:247
+msgid "Allowed: no rule matches this page."
+msgstr "Povolené: tejto stránke nezodpovedá žiadne pravidlo."
+
+#: includes/admin/class-admin.php:248
+msgid "Checked against the physical robots.txt file."
+msgstr "Skontrolované podľa fyzického súboru robots.txt."
+
+#: includes/admin/class-admin.php:249
+msgid "Could not run the test."
+msgstr "Test sa nepodarilo spustiť."
+
+#. translators: 1: number of bots allowed. 2: number of bots blocked.
+#: includes/admin/class-admin.php:251
+#, php-format
+msgid "%1$d allowed, %2$d blocked on this page."
+msgstr ""
+
+#: includes/admin/class-admin.php:252
+msgid "No rule matches"
+msgstr ""
+
+#: includes/admin/class-admin.php:253 includes/admin/views/tab-bots.php:154
+#: includes/admin/views/tab-bots.php:362
+msgid "Bot"
+msgstr "Bot"
+
+#: includes/admin/class-admin.php:254
+msgid "Result"
+msgstr ""
+
+#. translators: 1: number of bots shown. 2: number of bots in the list.
+#: includes/admin/class-admin.php:256
+#, php-format
+msgid "Showing %1$d of %2$d bots"
+msgstr ""
+
+#: includes/admin/class-admin.php:257
+msgid "Checking your live robots.txt..."
+msgstr ""
+
+#: includes/admin/class-admin.php:258
+msgid "Could not run the check."
+msgstr ""
+
+#. translators: %s: robots.txt URL.
+#: includes/admin/class-admin.php:260
+#, php-format
+msgid "Checked %s"
+msgstr ""
+
+#: includes/admin/class-admin.php:261
+msgid "Reset all BotGate settings to their defaults? This cannot be undone."
+msgstr ""
+
+#. translators: %s: section heading, e.g. "Pages".
+#: includes/admin/class-admin.php:263 includes/admin/views/llms-section.php:26
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: section heading, e.g. "Pages".
+#: includes/admin/class-admin.php:265 includes/admin/views/llms-section.php:27
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: 1: section heading, e.g. "Pages". 2: position. 3: number of sections.
+#: includes/admin/class-admin.php:267
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr ""
+
+#. translators: 1: step number. 2: number of steps.
+#: includes/admin/class-admin.php:269
+#, php-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: includes/admin/class-admin.php:570
+msgid "Settings saved. Your robots.txt is updated."
+msgstr "Nastavenia uložené. Váš robots.txt je aktualizovaný."
+
+#: includes/admin/class-admin.php:572
+msgid "Settings saved. Your llms.txt is regenerated."
+msgstr "Nastavenia uložené. Váš llms.txt bol znova vygenerovaný."
+
+#: includes/admin/class-admin.php:574
+msgid "BotGate is set up. Your robots.txt and llms.txt are updated."
+msgstr ""
+
+#: includes/admin/class-admin.php:576
+msgid "Settings saved."
+msgstr "Nastavenia uložené."
+
+#: includes/admin/class-admin.php:622 includes/admin/class-admin.php:636
+#: includes/admin/class-admin.php:650 includes/class-live-check.php:188
+#: includes/class-llms.php:731 includes/class-robots-tester.php:201
+msgid "You are not allowed to do this."
+msgstr "Na túto akciu nemáte oprávnenie."
+
+#: includes/admin/class-admin.php:679
+msgid "BotGate is active."
+msgstr ""
+
+#: includes/admin/class-admin.php:679 includes/admin/views/notices.php:25
+msgid "Choose how AI bots may use your site in three short steps. Until then, the recommended preset is on: AI training bots are blocked, AI search is allowed."
+msgstr ""
+
+#: includes/admin/class-admin.php:681 includes/admin/views/notices.php:27
+msgid "Start setup"
+msgstr ""
+
+#: includes/admin/class-admin.php:682 includes/admin/views/notices.php:28
+#: includes/admin/views/tab-setup.php:122
+msgid "Skip setup"
+msgstr ""
+
+#: includes/admin/class-admin.php:753 includes/admin/views/header.php:23
+msgid "PRO"
+msgstr "PRO"
+
+#: includes/admin/views/bot-row.php:40
+msgid "New"
+msgstr ""
+
+#: includes/admin/views/bot-row.php:44
+msgctxt "link to the company page about a bot"
+msgid "About"
+msgstr ""
+
+#. translators: %s: bot user agent, e.g. GPTBot.
+#: includes/admin/views/bot-row.php:48
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+#: includes/admin/views/bot-row.php:57
+msgid "Remove"
+msgstr "Odstrániť"
+
+#: includes/admin/views/bot-row.php:61 includes/admin/views/tab-bots.php:123
+msgid "Added by you"
+msgstr "Pridané vami"
+
+#: includes/admin/views/dashboard-widget.php:18
+msgid "On"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:19
+msgid "Off"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:21
+msgid "Content Signals"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:22
+msgid "TDMRep"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:23
+msgid "noai tags"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:24
+msgid "ai.txt"
+msgstr ""
+
+#: includes/admin/views/dashboard-widget.php:31
+#: includes/admin/views/tab-bots.php:63
+msgid "AI bots blocked"
+msgstr "Blokované AI boty"
+
+#: includes/admin/views/dashboard-widget.php:35
+#: includes/admin/views/tab-bots.php:67
+msgid "AI bots allowed"
+msgstr "Povolené AI boty"
+
+#: includes/admin/views/dashboard-widget.php:44
+#: includes/admin/views/tab-bots.php:104
+msgid "Custom rules: you changed individual bots."
+msgstr "Vlastné pravidlá: zmenili ste jednotlivé boty."
+
+#: includes/admin/views/dashboard-widget.php:55
+#: includes/admin/views/tab-bots.php:71
+msgid "robots.txt rules"
+msgstr "Pravidlá robots.txt"
+
+#. translators: %d: number of problems found.
+#: includes/admin/views/dashboard-widget.php:62
+#: includes/admin/views/tab-bots.php:78
+#, php-format
+msgid "Active, %d conflict found"
+msgid_plural "Active, %d conflicts found"
+msgstr[0] "Aktívne, nájdený %d konflikt"
+msgstr[1] "Aktívne, nájdené %d konflikty"
+msgstr[2] "Aktívne, nájdených %d konfliktov"
+
+#: includes/admin/views/dashboard-widget.php:69
+#: includes/admin/views/tab-bots.php:85
+msgid "Active, no conflicts"
+msgstr "Aktívne, žiadne konflikty"
+
+#: includes/admin/views/dashboard-widget.php:78
+#: includes/admin/views/tab-bots.php:279 includes/admin/views/tab-bots.php:323
+#: includes/admin/views/tab-llms.php:92
+msgid "View file"
+msgstr "Zobraziť súbor"
+
+#: includes/admin/views/dashboard-widget.php:79
+#: includes/admin/views/dashboard-widget.php:93
+#: includes/admin/views/header.php:37 includes/admin/views/tab-bots.php:280
+#: includes/admin/views/tab-bots.php:324 includes/admin/views/tab-bots.php:344
+#: includes/admin/views/tab-llms.php:93 includes/admin/views/tab-llms.php:294
+#: includes/admin/views/tab-log.php:25
+#: includes/admin/views/tab-settings.php:124
+msgid "(opens in a new tab)"
+msgstr "(otvorí sa na novej karte)"
+
+#: includes/admin/views/dashboard-widget.php:85
+#: includes/class-site-health.php:56
+msgid "Manage AI bot access"
+msgstr "Spravovať prístup AI botov"
+
+#: includes/admin/views/dashboard-widget.php:90
+#: includes/admin/views/tab-log.php:14
+msgid "robots.txt is a request, not a lock. The visit log shows which bots actually read your pages and whether they respected your rules."
+msgstr "robots.txt je žiadosť, nie zámka. Záznam návštev ukazuje, ktoré boty skutočne čítajú vaše stránky a či dodržali vaše pravidlá."
+
+#: includes/admin/views/dashboard-widget.php:92
+#: includes/admin/views/tab-settings.php:123
+msgid "Learn about Pro"
+msgstr "Viac o Pro"
+
+#. translators: %s: plugin version, e.g. 1.0.
+#: includes/admin/views/header.php:28
+#, php-format
+msgid "Free %s"
+msgstr "Zadarmo %s"
+
+#: includes/admin/views/header.php:36 includes/admin/views/tab-log.php:24
+msgid "Upgrade to Pro"
+msgstr "Prejsť na Pro"
+
+#: includes/admin/views/header.php:44
+msgid "Set up BotGate"
+msgstr ""
+
+#: includes/admin/views/header.php:46
+msgid "BotGate sections"
+msgstr "Sekcie BotGate"
+
+#: includes/admin/views/notices.php:19
+msgid "Settings reset to their defaults. The recommended preset is active."
+msgstr ""
+
+#: includes/admin/views/notices.php:38
+msgid "Review the bots"
+msgstr ""
+
+#: includes/admin/views/notices.php:40
+msgid "Dismiss"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:35 includes/class-robots.php:185
+msgid "Search results"
+msgstr "Výsledky vyhľadávania"
+
+#: includes/admin/views/tab-bots.php:36
+msgid "AI answers"
+msgstr "Odpovede AI"
+
+#: includes/admin/views/tab-bots.php:37 includes/class-bot-list.php:312
+msgid "AI training"
+msgstr "Trénovanie AI"
+
+#: includes/admin/views/tab-bots.php:40
+msgid "Yes"
+msgstr "Áno"
+
+#: includes/admin/views/tab-bots.php:41
+msgid "No"
+msgstr "Nie"
+
+#: includes/admin/views/tab-bots.php:42
+msgid "Not set"
+msgstr "Nenastavené"
+
+#: includes/admin/views/tab-bots.php:52
+msgid "Your robots.txt rules may not reach AI crawlers:"
+msgstr "Vaše pravidlá v robots.txt sa nemusia dostať k AI crawlerom:"
+
+#: includes/admin/views/tab-bots.php:93 includes/admin/views/tab-setup.php:41
+msgid "Quick presets"
+msgstr "Rýchle predvoľby"
+
+#: includes/admin/views/tab-bots.php:94
+msgid "Pick a starting point, then fine-tune any bot below."
+msgstr "Vyberte východiskový bod a potom nižšie dolaďte ľubovoľného bota."
+
+#: includes/admin/views/tab-bots.php:109
+msgid "AI crawlers"
+msgstr "AI crawlery"
+
+#: includes/admin/views/tab-bots.php:113
+msgid "Search"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:117 includes/admin/views/tab-bots.php:155
+msgid "Company"
+msgstr "Spoločnosť"
+
+#: includes/admin/views/tab-bots.php:119
+msgid "All companies"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:127 includes/admin/views/tab-bots.php:156
+#: includes/admin/views/tab-bots.php:206
+msgid "Purpose"
+msgstr "Účel"
+
+#: includes/admin/views/tab-bots.php:129
+msgid "All purposes"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:136 includes/admin/views/tab-bots.php:157
+msgid "Access"
+msgstr "Prístup"
+
+#: includes/admin/views/tab-bots.php:138
+msgid "Any access"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:146
+msgid "Block all shown"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:147
+msgid "Allow all shown"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:181
+msgid "No bots match these filters."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:199
+msgid "Add a bot"
+msgstr "Pridať bota"
+
+#: includes/admin/views/tab-bots.php:202
+msgid "User agent"
+msgstr "User agent"
+
+#: includes/admin/views/tab-bots.php:213
+msgid "Add bot"
+msgstr "Pridať bota"
+
+#: includes/admin/views/tab-bots.php:215
+msgid "Bots you add follow the presets, based on their purpose."
+msgstr "Pridané boty sa riadia predvoľbami podľa svojho účelu."
+
+#: includes/admin/views/tab-bots.php:221
+msgid "Folder rules"
+msgstr "Pravidlá pre priečinky"
+
+#: includes/admin/views/tab-bots.php:223
+msgid "Keep the allowed AI bots out of"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:237
+msgid "Folders the allowed AI bots may not crawl"
+msgstr "Priečinky, ktoré povolené AI boty nesmú prehľadávať"
+
+#: includes/admin/views/tab-bots.php:239
+msgid "One path per line, such as /members/. Blocked bots stay blocked everywhere."
+msgstr "Jedna cesta na riadok, napríklad /members/. Blokované boty zostávajú blokované všade."
+
+#: includes/admin/views/tab-bots.php:244
+msgid "AI usage signals"
+msgstr "Signály pre využitie AI"
+
+#: includes/admin/views/tab-bots.php:248 includes/admin/views/tab-setup.php:61
+msgid "Add Content Signals to robots.txt"
+msgstr "Pridať Content Signals do robots.txt"
+
+#: includes/admin/views/tab-bots.php:250
+msgid "Tells every crawler how your content may be used. Crawlers are not required to follow them."
+msgstr "Oznamuje všetkým crawlerom, ako možno váš obsah používať. Crawlery ich nemusia dodržiavať."
+
+#: includes/admin/views/tab-bots.php:268 includes/admin/views/tab-setup.php:67
+msgid "Reserve text and data mining rights (TDMRep)"
+msgstr "Vyhradiť práva na vyťažovanie textov a údajov (TDMRep)"
+
+#: includes/admin/views/tab-bots.php:270 includes/admin/views/tab-setup.php:69
+msgid "Publishes /.well-known/tdmrep.json and adds a tdm-reservation tag to every page, the opt-out format for text and data mining used in the EU."
+msgstr "Zverejní /.well-known/tdmrep.json a ku každej stránke pridá značku tdm-reservation – formát výhrady proti vyťažovaniu textov a údajov používaný v EÚ."
+
+#: includes/admin/views/tab-bots.php:272
+msgid "Policy URL (optional)"
+msgstr "URL zásad (voliteľné)"
+
+#: includes/admin/views/tab-bots.php:274
+msgid "A page that explains how others can license your content."
+msgstr "Stránka, ktorá vysvetľuje, ako môžu ostatní získať licenciu na váš obsah."
+
+#: includes/admin/views/tab-bots.php:288
+msgid "noai and noimageai tags"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:291
+msgid "Ask AI tools not to use your pages (noai)"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:295
+msgid "Ask AI tools not to use your images (noimageai)"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:297 includes/admin/views/tab-setup.php:75
+msgid "Adds a robots meta tag and an X-Robots-Tag header to every page. They are not an official standard and few crawlers follow them, so keep your robots.txt rules too."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:304
+msgid "Publish ai.txt"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:306
+msgid "Publishes /ai.txt in the format of Spawning's ai.txt generator, which lists the types of files AI may not be trained on. Few AI companies read it."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:308
+msgid "File types AI may not train on"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:319
+msgid "An ai.txt file exists in your site root and is served instead of this one. Delete or rename it to let BotGate serve ai.txt."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:333
+msgid "robots.txt preview"
+msgstr "Náhľad robots.txt"
+
+#: includes/admin/views/tab-bots.php:334
+msgid "These rules are added to your virtual robots.txt."
+msgstr "Tieto pravidlá sa pridávajú do vášho virtuálneho robots.txt."
+
+#: includes/admin/views/tab-bots.php:337
+msgid "Copy"
+msgstr "Kopírovať"
+
+#: includes/admin/views/tab-bots.php:338
+msgid "Download"
+msgstr "Stiahnuť"
+
+#: includes/admin/views/tab-bots.php:343
+msgid "View live robots.txt"
+msgstr "Zobraziť aktuálny robots.txt"
+
+#: includes/admin/views/tab-bots.php:349
+#: includes/admin/views/tab-settings.php:46
+msgid "Save changes"
+msgstr "Uložiť zmeny"
+
+#: includes/admin/views/tab-bots.php:353
+msgid "Some bots ignore robots.txt."
+msgstr "Niektoré boty robots.txt ignorujú."
+
+#: includes/admin/views/tab-bots.php:354
+msgid "Pro adds server-level blocking."
+msgstr "Pro pridáva blokovanie na úrovni servera."
+
+#: includes/admin/views/tab-bots.php:359
+msgid "Test a URL"
+msgstr "Otestovať URL"
+
+#: includes/admin/views/tab-bots.php:360
+msgid "Checks your saved robots.txt, the file crawlers read."
+msgstr "Kontroluje uložený robots.txt, súbor, ktorý crawlery čítajú."
+
+#: includes/admin/views/tab-bots.php:364
+msgid "All bots"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:371
+msgid "Page URL"
+msgstr "URL stránky"
+
+#: includes/admin/views/tab-bots.php:374
+msgid "Test"
+msgstr "Otestovať"
+
+#: includes/admin/views/tab-bots.php:380
+msgid "Check your live robots.txt"
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:381
+msgid "Downloads your public robots.txt the way a crawler does, to catch a CDN, host or cache that serves something else. The request goes to your own site only."
+msgstr ""
+
+#: includes/admin/views/tab-bots.php:382
+msgid "Check now"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:74
+msgid "A physical llms.txt file is being served instead"
+msgstr "Namiesto toho sa poskytuje fyzický súbor llms.txt"
+
+#: includes/admin/views/tab-llms.php:75
+msgid "An llms.txt file exists in your site root and overrides the generated one. Delete or rename it to let BotGate serve llms.txt."
+msgstr "V koreňovom adresári webu je súbor llms.txt, ktorý prepisuje vygenerovaný súbor. Vymažte ho alebo premenujte, aby mohol BotGate poskytovať llms.txt."
+
+#: includes/admin/views/tab-llms.php:77
+msgid "Your llms.txt is live"
+msgstr "Váš llms.txt je zverejnený"
+
+#. translators: %s: llms.txt URL without the scheme.
+#: includes/admin/views/tab-llms.php:83
+#, php-format
+msgid "Served at %s · regenerates when you publish or update content"
+msgstr "Dostupný na %s · znova sa vygeneruje, keď publikujete alebo aktualizujete obsah"
+
+#: includes/admin/views/tab-llms.php:105
+msgid "Site summary"
+msgstr "Zhrnutie webu"
+
+#: includes/admin/views/tab-llms.php:108
+msgid "Site name"
+msgstr "Názov webu"
+
+#: includes/admin/views/tab-llms.php:113 includes/admin/views/tab-setup.php:88
+msgid "Short description for AI tools"
+msgstr "Krátky popis pre AI nástroje"
+
+#: includes/admin/views/tab-llms.php:116 includes/admin/views/tab-setup.php:90
+msgid "Keep it under 300 characters."
+msgstr "Neprekračujte 300 znakov."
+
+#: includes/admin/views/tab-llms.php:123
+msgid "Content to include"
+msgstr "Obsah na zahrnutie"
+
+#: includes/admin/views/tab-llms.php:126 includes/admin/views/tab-setup.php:94
+#: includes/class-llms.php:252 includes/class-llms.php:430
+msgid "Pages"
+msgstr "Stránky"
+
+#: includes/admin/views/tab-llms.php:135 includes/admin/views/tab-setup.php:106
+#: includes/class-llms.php:255
+msgid "(no title)"
+msgstr "(bez názvu)"
+
+#: includes/admin/views/tab-llms.php:145
+msgid "(password protected, never included)"
+msgstr "(chránené heslom, nikdy sa nezahŕňa)"
+
+#: includes/admin/views/tab-llms.php:152 includes/admin/views/tab-setup.php:111
+msgid "No published pages yet."
+msgstr "Zatiaľ žiadne publikované stránky."
+
+#: includes/admin/views/tab-llms.php:157
+msgid "Post categories"
+msgstr "Kategórie článkov"
+
+#. translators: %d: number of posts listed per category.
+#: includes/admin/views/tab-llms.php:163
+#, php-format
+msgid "Lists the latest %d post from each selected category."
+msgid_plural "Lists the latest %d posts from each selected category."
+msgstr[0] "Zobrazí najnovší %d článok z každej vybranej kategórie."
+msgstr[1] "Zobrazí najnovšie %d články z každej vybranej kategórie."
+msgstr[2] "Zobrazí najnovších %d článkov z každej vybranej kategórie."
+
+#: includes/admin/views/tab-llms.php:184
+msgid "Also list the selected categories themselves, with their descriptions, in a Categories section"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:187
+msgid "No categories yet."
+msgstr "Zatiaľ žiadne kategórie."
+
+#: includes/admin/views/tab-llms.php:193
+msgid "Other content types"
+msgstr "Ďalšie typy obsahu"
+
+#. translators: %d: number of items listed per content type.
+#: includes/admin/views/tab-llms.php:199
+#, php-format
+msgid "Lists the latest %d item of each selected type."
+msgid_plural "Lists the latest %d items of each selected type."
+msgstr[0] "Zobrazí %d najnovšiu položku každého vybraného typu."
+msgstr[1] "Zobrazí %d najnovšie položky každého vybraného typu."
+msgstr[2] "Zobrazí %d najnovších položiek každého vybraného typu."
+
+#: includes/admin/views/tab-llms.php:217
+msgid "Each link shows the meta description from your SEO plugin, or the excerpt when there is none."
+msgstr "Každý odkaz zobrazí meta popis z vášho SEO pluginu, alebo zhrnutie, ak chýba."
+
+#: includes/admin/views/tab-llms.php:223
+msgid "Never include password-protected or private content"
+msgstr "Nikdy nezahŕňať obsah chránený heslom ani súkromný obsah"
+
+#: includes/admin/views/tab-llms.php:225
+msgid "Always on. Drafts, private and password-protected content are never listed."
+msgstr "Vždy zapnuté. Koncepty, súkromný obsah a obsah chránený heslom sa nikdy nezobrazujú."
+
+#: includes/admin/views/tab-llms.php:229
+msgid "Section order and headings"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:230
+msgid "Sections appear in llms.txt in this order. Type a heading to rename a section, or leave it empty to keep the default."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:245
+msgid "Pick pages, categories or content types above to add sections."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:246
+msgid "Your extra links always come last, under \"Optional\"."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:262
+msgid "Leave out"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:264
+msgid "Posts and pages to leave out of llms.txt"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:266
+msgid "One URL or post ID per line. They are left out even when their page, category or content type is selected."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:272
+msgid "Languages"
+msgstr ""
+
+#. translators: %s: multilingual plugin name, Polylang or WPML.
+#: includes/admin/views/tab-llms.php:280
+#, php-format
+msgid "Publish an llms.txt for each language in %s"
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:287
+msgid "/llms.txt lists your default language and links to the others, such as /fr/llms.txt. Each file lists the translations of the content you pick here."
+msgstr ""
+
+#: includes/admin/views/tab-llms.php:304
+msgid "Extra links"
+msgstr "Ďalšie odkazy"
+
+#: includes/admin/views/tab-llms.php:306
+msgid "One link per line: Title | URL | optional description"
+msgstr "Jeden odkaz na riadok: Názov | URL | voliteľný popis"
+
+#: includes/admin/views/tab-llms.php:308
+msgid "Listed under the \"Optional\" heading, which AI tools may skip when they need a shorter context."
+msgstr "Uvedené pod nadpisom „Optional“, ktorý môžu nástroje AI preskočiť, keď potrebujú kratší kontext."
+
+#: includes/admin/views/tab-llms.php:313
+msgid "Save and regenerate"
+msgstr "Uložiť a znova vygenerovať"
+
+#: includes/admin/views/tab-llms.php:316
+msgid "Need the full-content llms-full.txt? Available in Pro."
+msgstr "Potrebujete llms-full.txt s celým obsahom? K dispozícii v Pro."
+
+#: includes/admin/views/tab-llms.php:324
+msgid "Preview"
+msgstr "Náhľad"
+
+#: includes/admin/views/tab-llms.php:325
+msgid "Exactly what AI tools will read"
+msgstr "Presne to, čo budú AI nástroje čítať"
+
+#: includes/admin/views/tab-log.php:13
+msgid "See which AI bots visit your site"
+msgstr "Pozrite sa, ktoré AI boty navštevujú váš web"
+
+#: includes/admin/views/tab-log.php:16
+msgid "Log of AI bot requests with time, page and result, for 24 hours, 7 days or 30 days"
+msgstr "Záznam požiadaviek AI botov s časom, stránkou a výsledkom za 24 hodín, 7 dní alebo 30 dní"
+
+#: includes/admin/views/tab-log.php:17
+msgid "Chart of requests per bot, blocked and allowed"
+msgstr "Graf požiadaviek podľa botov, blokovaných a povolených"
+
+#: includes/admin/views/tab-log.php:18
+msgid "Server-level blocking (HTTP 403) for bots that ignore robots.txt"
+msgstr "Blokovanie na úrovni servera (HTTP 403) pre boty, ktoré ignorujú robots.txt"
+
+#: includes/admin/views/tab-log.php:19
+msgid "Alerts for new bots that are not on the known list"
+msgstr "Upozornenia na nové boty, ktoré nie sú v zozname známych botov"
+
+#: includes/admin/views/tab-log.php:20
+msgid "CSV export, with IP addresses hashed for privacy"
+msgstr "Export do CSV s hashovanými IP adresami kvôli ochrane súkromia"
+
+#: includes/admin/views/tab-settings.php:21
+msgid "General"
+msgstr "Všeobecné"
+
+#: includes/admin/views/tab-settings.php:25
+msgid "Show a warning if a physical robots.txt exists"
+msgstr "Zobraziť upozornenie, ak existuje fyzický robots.txt"
+
+#: includes/admin/views/tab-settings.php:27
+msgid "A robots.txt file in your site root overrides the rules BotGate adds."
+msgstr "Súbor robots.txt v koreňovom adresári webu prepisuje pravidlá, ktoré pridáva BotGate."
+
+#: includes/admin/views/tab-settings.php:31
+msgid "Delete all data on uninstall"
+msgstr "Pri odinštalovaní vymazať všetky údaje"
+
+#: includes/admin/views/tab-settings.php:33
+msgid "Removes BotGate settings and cached files when you delete the plugin."
+msgstr "Pri vymazaní pluginu odstráni nastavenia BotGate a súbory vo vyrovnávacej pamäti."
+
+#: includes/admin/views/tab-settings.php:47
+msgid "Run the setup wizard again"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:52
+msgid "Recent changes"
+msgstr ""
+
+#. translators: %d: number of changes kept.
+#: includes/admin/views/tab-settings.php:59
+#, php-format
+msgid "The last %d changes to BotGate settings, from this screen, WP-CLI or the REST API."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:69
+msgid "When"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:70
+msgid "Who"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:71
+msgid "What changed"
+msgstr ""
+
+#. translators: %s: time since the change, e.g. "5 mins".
+#: includes/admin/views/tab-settings.php:81
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:99
+msgid "No changes yet. Changes saved from now on are listed here."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:104
+msgid "Reset settings"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:105
+msgid "Puts every BotGate setting back to its default: the recommended preset, no bots or folder rules of your own, usage signals off, and an llms.txt with only your site name and description."
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:109
+msgid "Reset to defaults"
+msgstr ""
+
+#: includes/admin/views/tab-settings.php:115
+msgid "More settings in Pro"
+msgstr "Ďalšie nastavenia v Pro"
+
+#: includes/admin/views/tab-settings.php:117
+msgid "Email alerts when an unknown bot crosses a request threshold"
+msgstr "E-mailové upozornenia, keď neznámy bot prekročí limit požiadaviek"
+
+#: includes/admin/views/tab-settings.php:118
+msgid "Visit log retention of 7, 30 or 90 days"
+msgstr "Uchovávanie záznamu návštev 7, 30 alebo 90 dní"
+
+#: includes/admin/views/tab-settings.php:119
+msgid "Block IP ranges for bots that fake their user agent"
+msgstr "Blokovanie rozsahov IP botov, ktoré falšujú svoj user agent"
+
+#: includes/admin/views/tab-settings.php:120
+msgid "Import and export settings as JSON"
+msgstr "Import a export nastavení vo formáte JSON"
+
+#: includes/admin/views/tab-setup.php:38
+msgid "How may AI bots use your site?"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:39
+msgid "You can change any bot later on the AI Bots screen."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:51 includes/admin/views/tab-setup.php:79
+msgid "Next"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:56
+msgid "Tell crawlers how your content may be used"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:57
+msgid "These signals state your terms to every crawler, not only the bots BotGate lists."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:63
+msgid "Uses the values that match your choice in step 1. Crawlers are not required to follow them."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:73
+msgid "Add noai and noimageai tags to every page"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:78 includes/admin/views/tab-setup.php:116
+msgid "Back"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:84
+msgid "Help AI tools understand your site"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:85
+msgid "BotGate publishes llms.txt, a short guide to your site for AI tools. Describe your site and pick the pages it should list."
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:117
+msgid "Finish setup"
+msgstr ""
+
+#: includes/admin/views/tab-setup.php:124
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-aitxt.php:89
+msgid "Text and documents"
+msgstr ""
+
+#: includes/class-aitxt.php:90
+msgid "Images"
+msgstr ""
+
+#: includes/class-aitxt.php:91
+msgid "Audio"
+msgstr ""
+
+#: includes/class-aitxt.php:92
+msgid "Video"
+msgstr ""
+
+#: includes/class-aitxt.php:93
+msgid "Code"
+msgstr ""
+
+#: includes/class-bot-list.php:308
+msgid "AI search"
+msgstr "Vyhľadávanie s AI"
+
+#: includes/class-bot-list.php:310
+msgid "User request"
+msgstr "Požiadavka používateľa"
+
+#: includes/class-bot-list.php:324
+msgid "Block training, allow search"
+msgstr "Blokovať trénovanie, povoliť vyhľadávanie"
+
+#: includes/class-bot-list.php:325
+msgid "Recommended. Stay visible in AI search without feeding model training."
+msgstr "Odporúčané. Zostaňte viditeľní vo vyhľadávaní s AI bez toho, aby ste prispievali k trénovaniu modelov."
+
+#: includes/class-bot-list.php:328
+msgid "Block all AI bots"
+msgstr "Blokovať všetky AI boty"
+
+#: includes/class-bot-list.php:329
+msgid "Keep every known AI crawler out of your content."
+msgstr "Nepúšťajte žiadny známy AI crawler k vášmu obsahu."
+
+#: includes/class-bot-list.php:332
+msgid "Allow all AI bots"
+msgstr "Povoliť všetky AI boty"
+
+#: includes/class-bot-list.php:333
+msgid "Let every known AI crawler read your site."
+msgstr "Nechajte všetky známe AI crawlery čítať váš web."
+
+#. translators: %s: preset name, e.g. "Block training, allow search".
+#: includes/class-history.php:229
+#, php-format
+msgid "Applied the preset \"%s\""
+msgstr ""
+
+#: includes/class-history.php:231
+msgid "Switched to custom rules"
+msgstr ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:236
+#, php-format
+msgid "Blocked %s"
+msgstr ""
+
+#. translators: %d: number of bots.
+#: includes/class-history.php:238
+#, php-format
+msgid "Blocked %d bot"
+msgid_plural "Blocked %d bots"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:244
+#, php-format
+msgid "Allowed %s"
+msgstr ""
+
+#. translators: %d: number of bots.
+#: includes/class-history.php:246
+#, php-format
+msgid "Allowed %d bot"
+msgid_plural "Allowed %d bots"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:250
+#, php-format
+msgid "Added %s to the bot list"
+msgstr ""
+
+#. translators: %s: list of bot user agents.
+#: includes/class-history.php:253
+#, php-format
+msgid "Removed %s from the bot list"
+msgstr ""
+
+#: includes/class-history.php:255
+msgid "Changed the folder rules"
+msgstr ""
+
+#: includes/class-history.php:258
+msgid "Turned on Content Signals"
+msgstr ""
+
+#: includes/class-history.php:260
+msgid "Changed the Content Signals"
+msgstr ""
+
+#: includes/class-history.php:260
+msgid "Turned off Content Signals"
+msgstr ""
+
+#: includes/class-history.php:263
+msgid "Turned on the TDMRep reservation"
+msgstr ""
+
+#: includes/class-history.php:265
+msgid "Changed the TDMRep policy URL"
+msgstr ""
+
+#: includes/class-history.php:265
+msgid "Turned off the TDMRep reservation"
+msgstr ""
+
+#: includes/class-history.php:268
+msgid "Turned on ai.txt"
+msgstr ""
+
+#: includes/class-history.php:270
+msgid "Changed the ai.txt file types"
+msgstr ""
+
+#: includes/class-history.php:270
+msgid "Turned off ai.txt"
+msgstr ""
+
+#: includes/class-history.php:272
+msgid "Changed the noai and noimageai tags"
+msgstr ""
+
+#: includes/class-history.php:274
+msgid "Changed the llms.txt content"
+msgstr ""
+
+#: includes/class-history.php:276
+msgid "Changed the general settings"
+msgstr ""
+
+#: includes/class-history.php:278
+msgid "Finished the setup wizard"
+msgstr ""
+
+#: includes/class-history.php:280
+msgid "Reset all settings to their defaults"
+msgstr ""
+
+#: includes/class-history.php:282
+msgid "Changed other settings"
+msgstr ""
+
+#: includes/class-history.php:313
+msgid "Unknown user"
+msgstr ""
+
+#. translators: %s: user display name.
+#: includes/class-history.php:316
+#, php-format
+msgid "%s (REST API)"
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/class-live-check.php:58
+#, php-format
+msgid "Could not load your live robots.txt: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code, e.g. 404.
+#: includes/class-live-check.php:72
+#, php-format
+msgid "Your live robots.txt answered with HTTP status %d instead of the file."
+msgstr ""
+
+#: includes/class-live-check.php:98
+msgid "BotGate's rules are missing from your live robots.txt. A physical robots.txt file, your host or a CDN may be serving a different file."
+msgstr ""
+
+#: includes/class-live-check.php:100
+msgid "Your live robots.txt has older BotGate rules. A cache or CDN may be serving an old copy: clear it, or wait for it to expire."
+msgstr ""
+
+#: includes/class-live-check.php:102
+msgid "Your live robots.txt has BotGate's current rules."
+msgstr ""
+
+#: includes/class-live-check.php:112
+#, php-format
+msgid "Your live robots.txt has %d line that WordPress did not add, for example from a CDN such as Cloudflare's managed robots.txt:"
+msgid_plural "Your live robots.txt has %d lines that WordPress did not add, for example from a CDN such as Cloudflare's managed robots.txt:"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. translators: %s: list of bot user agents, e.g. "GPTBot, CCBot".
+#: includes/class-live-check.php:129 includes/class-robots.php:351
+#, php-format
+msgid "Other rules in your robots.txt also name %s. Crawlers combine every group that names them, so those rules can override what you set in BotGate."
+msgstr ""
+
+#: includes/class-llms.php:253 includes/class-llms.php:434
+msgid "Categories"
+msgstr ""
+
+#: includes/class-llms.php:254
+msgid "Other languages"
+msgstr ""
+
+#. translators: 1: bot user agent, e.g. GPTBot. 2: "blocked" or "allowed".
+#: includes/class-new-bots.php:73
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-new-bots.php:75
+msgid "allowed"
+msgstr ""
+
+#: includes/class-new-bots.php:75
+msgid "blocked"
+msgstr ""
+
+#. translators: %s: preset name, e.g. "Block training, allow search".
+#: includes/class-new-bots.php:82
+#, php-format
+msgid "They follow your preset, \"%s\"."
+msgstr ""
+
+#: includes/class-new-bots.php:84
+msgid "They use the recommended setting: AI training bots are blocked, the others are allowed."
+msgstr ""
+
+#. translators: 1: number of bots. 2: list of bots with their access, e.g. "GPTBot (blocked), OAI-SearchBot (allowed)".
+#: includes/class-new-bots.php:89
+#, php-format
+msgid "This BotGate update added %1$d AI bot: %2$s."
+msgid_plural "This BotGate update added %1$d AI bots: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: includes/class-rest.php:173
+msgid "Send the settings to change as JSON."
+msgstr ""
+
+#. translators: %s: bot user agent.
+#: includes/class-rest.php:214
+#, php-format
+msgid "Unknown bot: %s."
+msgstr ""
+
+#: includes/class-rest.php:239 includes/class-robots-tester.php:208
+msgid "Enter a page on this site, such as /about/."
+msgstr "Zadajte stránku tohto webu, napríklad /about/."
+
+#: includes/class-robots.php:177
+msgid "Media uploads"
+msgstr ""
+
+#: includes/class-robots.php:181
+msgid "RSS feeds"
+msgstr ""
+
+#: includes/class-robots.php:189
+msgid "REST API"
+msgstr ""
+
+#: includes/class-robots.php:324
+msgid "A physical robots.txt file exists in your site root. It overrides the virtual robots.txt, so BotGate rules are not served. Delete or rename the file to let BotGate manage your rules."
+msgstr "V koreňovom adresári webu existuje fyzický súbor robots.txt. Prepisuje virtuálny robots.txt, takže pravidlá BotGate sa neposkytujú. Vymažte alebo premenujte súbor, aby mohol BotGate spravovať vaše pravidlá."
+
+#. translators: %s: where to find the editor, e.g. "Yoast SEO → Tools → File editor".
+#: includes/class-robots.php:327
+#, php-format
+msgid "Your SEO plugin can edit this file: %s."
+msgstr ""
+
+#: includes/class-robots.php:340
+msgid "Another plugin or your theme changes robots.txt after BotGate and removes its rules, so AI crawlers never see them."
+msgstr ""
+
+#. translators: %s: where to find the editor, e.g. "Rank Math SEO → General Settings → Edit robots.txt".
+#: includes/class-robots.php:356
+#, php-format
+msgid "Check the robots.txt editor in your SEO plugin: %s."
+msgstr ""
+
+#: includes/class-robots.php:367
+msgid "Your site is set to discourage search engines (Settings → Reading). All crawlers are told to stay away, including AI search bots you allow."
+msgstr "Váš web je nastavený tak, aby odrádzal vyhľadávače (Nastavenia → Čítanie). Všetkým crawlerom sa oznamuje, aby web nenavštevovali, vrátane AI vyhľadávacích botov, ktoré povoľujete."
+
+#: includes/class-robots.php:375
+msgid "Your site lives in a subdirectory. Crawlers only read robots.txt from the root of the domain, so rules served by WordPress are ignored."
+msgstr "Váš web sa nachádza v podadresári. Crawlery čítajú robots.txt iba z koreňa domény, takže pravidlá poskytované WordPressom sa ignorujú."
+
+#: includes/class-robots.php:382
+msgid "Plain permalinks are enabled. Many servers only route /robots.txt and /llms.txt to WordPress when pretty permalinks are on (Settings → Permalinks)."
+msgstr "Sú zapnuté základné trvalé odkazy. Mnohé servery odovzdávajú /robots.txt a /llms.txt WordPressu len vtedy, keď sú zapnuté pekné trvalé odkazy (Nastavenia → Trvalé odkazy)."
+
+#: includes/class-site-health.php:30
+msgid "BotGate robots.txt rules"
+msgstr "Pravidlá BotGate v robots.txt"
+
+#: includes/class-site-health.php:46
+msgid "BotGate AI crawler rules are active in robots.txt"
+msgstr "Pravidlá BotGate pre AI crawlery sú v robots.txt aktívne"
+
+#: includes/class-site-health.php:52
+msgid "No conflicts found. Your AI crawler rules are served in the virtual robots.txt."
+msgstr "Nenašli sa žiadne konflikty. Vaše pravidlá pre AI crawlery sa poskytujú vo virtuálnom robots.txt."
+
+#: includes/class-site-health.php:66
+msgid "BotGate robots.txt rules may not reach AI crawlers"
+msgstr "Pravidlá BotGate v robots.txt sa nemusia dostať k AI crawlerom"
+
+#: includes/class-site-health.php:73
+msgid "BotGate found settings that affect your robots.txt:"
+msgstr "BotGate našiel nastavenia, ktoré ovplyvňujú váš robots.txt:"

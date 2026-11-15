@@ -40,6 +40,9 @@ $botgate_short_version = $botgate_version_parts[0] . '.' . ( isset( $botgate_ver
 	</div>
 </div>
 
+<?php if ( 'setup' === $tab ) : ?>
+	<h2 class="botgate-setup-title"><?php esc_html_e( 'Set up BotGate', 'anilsuwal-botgate' ); ?></h2>
+<?php else : ?>
 <nav class="botgate-tabs" aria-label="<?php esc_attr_e( 'BotGate sections', 'anilsuwal-botgate' ); ?>">
 	<?php foreach ( $tabs as $botgate_slug => $botgate_tab ) : ?>
 		<a href="<?php echo esc_url( BotGate_Admin::tab_url( $botgate_slug ) ); ?>"
@@ -54,4 +57,5 @@ $botgate_short_version = $botgate_version_parts[0] . '.' . ( isset( $botgate_ver
 		</a>
 	<?php endforeach; ?>
 </nav>
+<?php endif; ?>
 <hr class="wp-header-end">
