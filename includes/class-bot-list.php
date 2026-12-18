@@ -15,6 +15,7 @@ class BotGate_Bot_List {
 	const PURPOSE_TRAINING = 'training';
 	const PURPOSE_SEARCH   = 'search';
 	const PURPOSE_USER     = 'user';
+	const PURPOSE_OTHER    = 'other';
 
 	const PRESET_BALANCED  = 'balanced';
 	const PRESET_BLOCK_ALL = 'block_all';
@@ -202,7 +203,7 @@ class BotGate_Bot_List {
 		 * Filters the list of known AI bots.
 		 *
 		 * @param array $bots Bots keyed by user agent token. Each has 'company' and 'purpose'
-		 *                    ('training', 'search' or 'user'), optionally 'default_blocked' and
+		 *                    ('training', 'search', 'user' or 'other'), optionally 'default_blocked' and
 		 *                    'docs' (an https:// link to the company's page about the bot).
 		 */
 		$bots = apply_filters( 'botgate_bots', $bots );
@@ -293,7 +294,7 @@ class BotGate_Bot_List {
 	 * @return string[]
 	 */
 	public static function get_purposes() {
-		return array( self::PURPOSE_TRAINING, self::PURPOSE_SEARCH, self::PURPOSE_USER );
+		return array( self::PURPOSE_TRAINING, self::PURPOSE_SEARCH, self::PURPOSE_USER, self::PURPOSE_OTHER );
 	}
 
 	/**
@@ -308,6 +309,8 @@ class BotGate_Bot_List {
 				return __( 'AI search', 'anilsuwal-botgate' );
 			case self::PURPOSE_USER:
 				return __( 'User request', 'anilsuwal-botgate' );
+			case self::PURPOSE_OTHER:
+				return __( 'Other', 'anilsuwal-botgate' );
 			default:
 				return __( 'AI training', 'anilsuwal-botgate' );
 		}

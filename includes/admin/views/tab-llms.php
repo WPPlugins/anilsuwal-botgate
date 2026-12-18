@@ -100,7 +100,7 @@ foreach ( $botgate_active as $botgate_key ) {
 	<input type="hidden" name="<?php echo esc_attr( $botgate_field ); ?>[posts_per_category]" id="botgate-llms-per-cat" value="<?php echo esc_attr( $botgate_per_cat ); ?>">
 
 	<div class="botgate-columns botgate-columns-even">
-		<div class="botgate-main">
+		<div class="botgate-main botgate-sheet botgate-sheet-numbered">
 			<section class="botgate-card" aria-labelledby="botgate-summary-title">
 				<h2 id="botgate-summary-title"><?php esc_html_e( 'Site summary', 'anilsuwal-botgate' ); ?></h2>
 
@@ -135,7 +135,7 @@ foreach ( $botgate_active as $botgate_key ) {
 									$botgate_title = __( '(no title)', 'anilsuwal-botgate' );
 								}
 								?>
-								<label class="botgate-check" style="<?php echo esc_attr( 'padding-inline-start:' . ( min( $botgate_depth, 4 ) * 16 ) . 'px' ); ?>">
+								<label class="botgate-check" style="<?php echo esc_attr( 'margin-inline-start:' . ( min( $botgate_depth, 4 ) * 16 ) . 'px' ); ?>">
 									<input type="checkbox" name="<?php echo esc_attr( $botgate_field ); ?>[pages][]" value="<?php echo esc_attr( $botgate_page->ID ); ?>"
 										<?php checked( ! $botgate_locked && in_array( $botgate_page->ID, $botgate_sel_pages, true ) ); ?>
 										<?php disabled( $botgate_locked ); ?>>
@@ -309,8 +309,9 @@ foreach ( $botgate_active as $botgate_key ) {
 				</div>
 			</section>
 
-			<div class="botgate-actions">
+			<div class="botgate-actions botgate-savebar">
 				<?php submit_button( __( 'Save and regenerate', 'anilsuwal-botgate' ), 'primary', 'submit', false ); ?>
+				<span class="botgate-savebar-status" role="status"></span>
 				<?php if ( $show_upsell ) : ?>
 					<a class="botgate-small" href="<?php echo esc_url( BotGate::get_pro_url() ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Need the full-content llms-full.txt? Available in Pro.', 'anilsuwal-botgate' ); ?>
@@ -319,7 +320,7 @@ foreach ( $botgate_active as $botgate_key ) {
 			</div>
 		</div>
 
-		<aside class="botgate-side">
+		<aside class="botgate-side botgate-side-sticky">
 			<section class="botgate-card botgate-sticky" aria-labelledby="botgate-llms-preview-title">
 				<h2 id="botgate-llms-preview-title"><?php esc_html_e( 'Preview', 'anilsuwal-botgate' ); ?></h2>
 				<p class="botgate-muted"><?php esc_html_e( 'Exactly what AI tools will read', 'anilsuwal-botgate' ); ?></p>

@@ -233,18 +233,7 @@ class BotGate_Llms {
 	 * @return string
 	 */
 	public static function build( array $llms, $lang = '' ) {
-		$languages = self::get_languages( $llms );
-		$is_root   = '' === $lang;
-		if ( $languages ) {
-			if ( $is_root ) {
-				$lang = (string) key( $languages );
-			} elseif ( ! isset( $languages[ $lang ] ) ) {
-				$languages = array();
-				$lang      = '';
-			}
-		} else {
-			$lang = '';
-		}
+		list( $lang, $languages, $is_root ) = self::resolve_language( $llms, $lang );
 
 		// The file is public, so its headings use the site's (or the file's) language, not the previewing admin's.
 		$switched = switch_to_locale( '' === $lang ? get_locale() : BotGate_Multilingual::get_locale( $lang ) );
@@ -261,7 +250,6 @@ class BotGate_Llms {
 		if ( '' !== $lang ) {
 			BotGate_Multilingual::switch_to( $lang );
 		}
-		$query = '' === $lang ? array() : BotGate_Multilingual::query_args( $lang );
 
 		$site_name = isset( $llms['site_name'] ) ? trim( (string) $llms['site_name'] ) : '';
 		if ( '' === $site_name ) {
@@ -284,96 +272,24 @@ class BotGate_Llms {
 
 		$exclude  = self::sanitize_exclude( isset( $llms['exclude'] ) ? $llms['exclude'] : array() );
 		$sections = array();
-
-		$page_ids = isset( $llms['pages'] ) ? array_filter( array_map( 'absint', (array) $llms['pages'] ) ) : array();
-		if ( '' !== $lang ) {
-			$page_ids = array_filter(
-				array_map(
-					function ( $id ) use ( $lang ) {
-						return BotGate_Multilingual::translate( $id, 'page', $lang );
-					},
-					$page_ids
-				)
-			);
-		}
-		if ( $page_ids ) {
-			$pages = get_posts(
-				$query + array(
-					'post_type'        => 'page',
-					'post_status'      => 'publish',
-					'has_password'     => false,
-					'include'          => $page_ids,
-					'orderby'          => 'menu_order title',
-					'order'            => 'ASC',
-					'numberposts'      => count( $page_ids ),
-					'suppress_filters' => false,
-				)
-			);
-			$sections['pages'] = array(
-				'title' => $labels['pages'],
-				'lines' => self::link_lines( $pages, $labels['no_title'], $exclude ),
-			);
-		}
-
-		$per_cat = isset( $llms['posts_per_category'] ) ? absint( $llms['posts_per_category'] ) : 10;
-		$per_cat = max( 1, min( self::MAX_PER_CAT, $per_cat ) );
-
-		$cat_ids  = isset( $llms['categories'] ) ? array_filter( array_map( 'absint', (array) $llms['categories'] ) ) : array();
-		$archives = array();
-		foreach ( $cat_ids as $cat_id ) {
-			$term = get_term( '' === $lang ? $cat_id : BotGate_Multilingual::translate( $cat_id, 'category', $lang, true ), 'category' );
-			if ( ! $term instanceof WP_Term ) {
+		foreach ( self::query_sections( $llms, $lang ) as $key => $section ) {
+			if ( 'archives' === $key ) {
+				$lines = array();
+				foreach ( $section['terms'] as $term ) {
+					$link = get_term_link( $term );
+					if ( is_string( $link ) && '' !== $link ) {
+						$lines[] = self::link_line( self::clean_line( $term->name ), esc_url_raw( $link ), self::clean_line( isset( $term->description ) ? $term->description : '' ) );
+					}
+				}
+				$sections[ $key ] = array(
+					'title' => $labels['categories'],
+					'lines' => $lines,
+				);
 				continue;
 			}
-			$posts = get_posts(
-				$query + array(
-					'post_type'        => 'post',
-					'post_status'      => 'publish',
-					'has_password'     => false,
-					'cat'              => $term->term_id,
-					'numberposts'      => $per_cat,
-					'orderby'          => 'date',
-					'order'            => 'DESC',
-					'suppress_filters' => false,
-				)
-			);
-			$sections[ 'category-' . $cat_id ] = array(
-				'title' => self::clean_line( $term->name ),
-				'lines' => self::link_lines( $posts, $labels['no_title'], $exclude ),
-			);
-
-			$link = empty( $llms['category_archives'] ) ? '' : get_term_link( $term );
-			if ( is_string( $link ) && '' !== $link ) {
-				$archives[] = self::link_line( self::clean_line( $term->name ), esc_url_raw( $link ), self::clean_line( isset( $term->description ) ? $term->description : '' ) );
-			}
-		}
-		if ( $archives ) {
-			$sections['archives'] = array(
-				'title' => $labels['categories'],
-				'lines' => $archives,
-			);
-		}
-
-		$types     = self::get_post_types();
-		$type_keys = isset( $llms['post_types'] ) ? array_map( 'sanitize_key', (array) $llms['post_types'] ) : array();
-		foreach ( array_unique( $type_keys ) as $type ) {
-			if ( ! isset( $types[ $type ] ) ) {
-				continue;
-			}
-			$items = get_posts(
-				$query + array(
-					'post_type'        => $type,
-					'post_status'      => 'publish',
-					'has_password'     => false,
-					'numberposts'      => $per_cat,
-					'orderby'          => 'date',
-					'order'            => 'DESC',
-					'suppress_filters' => false,
-				)
-			);
-			$sections[ 'type-' . $type ] = array(
-				'title' => self::clean_line( $types[ $type ]->labels->name ),
-				'lines' => self::link_lines( $items, $labels['no_title'], $exclude ),
+			$sections[ $key ] = array(
+				'title' => 'pages' === $key ? $labels['pages'] : $section['title'],
+				'lines' => self::link_lines( $section['posts'], $labels['no_title'], $exclude ),
 			);
 		}
 
@@ -418,6 +334,180 @@ class BotGate_Llms {
 		 * @param string $lang    Language code of the file, or '' without a multilingual plugin.
 		 */
 		return (string) apply_filters( 'botgate_llms_content', $content, $llms, $lang );
+	}
+
+	/**
+	 * The posts llms.txt lists, in its section order and each one once: only
+	 * published, public content, minus the leave-out list and anything the
+	 * 'botgate_llms_include_post' filter refuses. The Pro add-on builds
+	 * llms-full.txt from it, so both files always list the same content.
+	 *
+	 * @param array  $llms llms settings, as for build().
+	 * @param string $lang Language code for a language's own file, or '' for /llms.txt.
+	 * @return WP_Post[]
+	 */
+	public static function get_listed_posts( array $llms, $lang = '' ) {
+		list( $lang ) = self::resolve_language( $llms, $lang );
+		if ( '' !== $lang ) {
+			BotGate_Multilingual::switch_to( $lang );
+		}
+
+		$exclude  = self::sanitize_exclude( isset( $llms['exclude'] ) ? $llms['exclude'] : array() );
+		$sections = array();
+		foreach ( self::query_sections( $llms, $lang ) as $key => $section ) {
+			if ( ! isset( $section['posts'] ) ) {
+				continue;
+			}
+			$listed = array();
+			foreach ( (array) $section['posts'] as $post ) {
+				if ( self::is_listed( $post, $exclude ) ) {
+					$listed[] = $post;
+				}
+			}
+			// order_sections() only needs a non-empty 'lines' list to keep a section.
+			$sections[ $key ] = array(
+				'title' => '',
+				'lines' => $listed,
+			);
+		}
+
+		if ( '' !== $lang ) {
+			BotGate_Multilingual::restore();
+		}
+
+		$posts = array();
+		foreach ( self::order_sections( $sections, isset( $llms['sections'] ) ? $llms['sections'] : array() ) as $section ) {
+			foreach ( $section['lines'] as $post ) {
+				if ( ! isset( $posts[ $post->ID ] ) ) {
+					$posts[ $post->ID ] = $post;
+				}
+			}
+		}
+		return array_values( $posts );
+	}
+
+	/**
+	 * Which language a file is built in.
+	 *
+	 * @param array  $llms llms settings.
+	 * @param string $lang Requested language code, or '' for /llms.txt.
+	 * @return array [ language code or '', languages with their own file, whether this is /llms.txt ].
+	 */
+	private static function resolve_language( array $llms, $lang ) {
+		$languages = self::get_languages( $llms );
+		$is_root   = '' === $lang;
+		if ( $languages ) {
+			if ( $is_root ) {
+				$lang = (string) key( $languages );
+			} elseif ( ! isset( $languages[ $lang ] ) ) {
+				$languages = array();
+				$lang      = '';
+			}
+		} else {
+			$lang = '';
+		}
+		return array( $lang, $languages, $is_root );
+	}
+
+	/**
+	 * Queries what each section of llms.txt can list, before the privacy rules,
+	 * the leave-out list and the 'botgate_llms_include_post' filter. Call it
+	 * with the file's language already switched on.
+	 *
+	 * @param array  $llms llms settings.
+	 * @param string $lang Language code, or ''.
+	 * @return array Section key => [ 'title' => string, 'posts' => WP_Post[] ], in default order;
+	 *               'archives' => [ 'terms' => WP_Term[] ] when category archives are listed.
+	 */
+	private static function query_sections( array $llms, $lang ) {
+		$query    = '' === $lang ? array() : BotGate_Multilingual::query_args( $lang );
+		$sections = array();
+
+		$page_ids = isset( $llms['pages'] ) ? array_filter( array_map( 'absint', (array) $llms['pages'] ) ) : array();
+		if ( '' !== $lang ) {
+			$page_ids = array_filter(
+				array_map(
+					function ( $id ) use ( $lang ) {
+						return BotGate_Multilingual::translate( $id, 'page', $lang );
+					},
+					$page_ids
+				)
+			);
+		}
+		if ( $page_ids ) {
+			$sections['pages'] = array(
+				'title' => '',
+				'posts' => get_posts(
+					$query + array(
+						'post_type'        => 'page',
+						'post_status'      => 'publish',
+						'has_password'     => false,
+						'include'          => $page_ids,
+						'orderby'          => 'menu_order title',
+						'order'            => 'ASC',
+						'numberposts'      => count( $page_ids ),
+						'suppress_filters' => false,
+					)
+				),
+			);
+		}
+
+		$per_cat = isset( $llms['posts_per_category'] ) ? absint( $llms['posts_per_category'] ) : 10;
+		$per_cat = max( 1, min( self::MAX_PER_CAT, $per_cat ) );
+
+		$cat_ids  = isset( $llms['categories'] ) ? array_filter( array_map( 'absint', (array) $llms['categories'] ) ) : array();
+		$archives = array();
+		foreach ( $cat_ids as $cat_id ) {
+			$term = get_term( '' === $lang ? $cat_id : BotGate_Multilingual::translate( $cat_id, 'category', $lang, true ), 'category' );
+			if ( ! $term instanceof WP_Term ) {
+				continue;
+			}
+			$sections[ 'category-' . $cat_id ] = array(
+				'title' => self::clean_line( $term->name ),
+				'posts' => get_posts(
+					$query + array(
+						'post_type'        => 'post',
+						'post_status'      => 'publish',
+						'has_password'     => false,
+						'cat'              => $term->term_id,
+						'numberposts'      => $per_cat,
+						'orderby'          => 'date',
+						'order'            => 'DESC',
+						'suppress_filters' => false,
+					)
+				),
+			);
+			if ( ! empty( $llms['category_archives'] ) ) {
+				$archives[] = $term;
+			}
+		}
+		if ( $archives ) {
+			$sections['archives'] = array( 'terms' => $archives );
+		}
+
+		$types     = self::get_post_types();
+		$type_keys = isset( $llms['post_types'] ) ? array_map( 'sanitize_key', (array) $llms['post_types'] ) : array();
+		foreach ( array_unique( $type_keys ) as $type ) {
+			if ( ! isset( $types[ $type ] ) ) {
+				continue;
+			}
+			$sections[ 'type-' . $type ] = array(
+				'title' => self::clean_line( $types[ $type ]->labels->name ),
+				'posts' => get_posts(
+					$query + array(
+						'post_type'        => $type,
+						'post_status'      => 'publish',
+						'has_password'     => false,
+						'numberposts'      => $per_cat,
+						'orderby'          => 'date',
+						'order'            => 'DESC',
+						'suppress_filters' => false,
+					)
+				),
+			);
+		}
+
+		return $sections;
 	}
 
 	/**
@@ -556,7 +646,7 @@ class BotGate_Llms {
 	private static function link_lines( $posts, $no_title, array $exclude = array() ) {
 		$lines = array();
 		foreach ( (array) $posts as $post ) {
-			if ( ! self::is_public( $post ) || in_array( (int) $post->ID, $exclude, true ) ) {
+			if ( ! self::is_listed( $post, $exclude ) ) {
 				continue;
 			}
 			$title = self::clean_line( get_the_title( $post ) );
@@ -566,6 +656,31 @@ class BotGate_Llms {
 			$lines[] = self::link_line( $title, esc_url_raw( get_permalink( $post ) ), self::get_description( $post ) );
 		}
 		return $lines;
+	}
+
+	/**
+	 * Whether llms.txt may list a post: public, not on the leave-out list, and
+	 * not refused by the 'botgate_llms_include_post' filter.
+	 *
+	 * @param WP_Post $post    Post.
+	 * @param int[]   $exclude IDs to leave out.
+	 * @return bool
+	 */
+	private static function is_listed( $post, array $exclude ) {
+		if ( ! self::is_public( $post ) || in_array( (int) $post->ID, $exclude, true ) ) {
+			return false;
+		}
+
+		/**
+		 * Filters whether a published, public post is listed in llms.txt (and in
+		 * the Pro add-on's llms-full.txt). The privacy rules and the leave-out
+		 * list are applied first and cannot be overridden. The Pro add-on uses it
+		 * to leave out pages that block AI bots.
+		 *
+		 * @param bool    $include Whether to list the post.
+		 * @param WP_Post $post    Post.
+		 */
+		return (bool) apply_filters( 'botgate_llms_include_post', true, $post );
 	}
 
 	/**

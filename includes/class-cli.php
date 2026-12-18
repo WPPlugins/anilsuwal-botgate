@@ -285,6 +285,7 @@ class BotGate_CLI {
 	 *   - training
 	 *   - search
 	 *   - user
+	 *   - other
 	 * ---
 	 *
 	 * ## EXAMPLES

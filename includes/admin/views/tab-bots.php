@@ -58,16 +58,16 @@ $botgate_signal_values = array(
 		</div>
 	<?php endif; ?>
 
-	<div class="botgate-summary">
-		<div class="botgate-card botgate-stat">
+	<div class="botgate-summary" id="botgate-summary" style="<?php echo esc_attr( '--botgate-blocked:' . $botgate_n_blocked . ';--botgate-total:' . count( $botgate_blocked ) ); ?>">
+		<div class="botgate-stat botgate-stat-blocked">
 			<span class="botgate-stat-label"><?php esc_html_e( 'AI bots blocked', 'anilsuwal-botgate' ); ?></span>
 			<span class="botgate-stat-value" id="botgate-count-blocked"><?php echo esc_html( number_format_i18n( $botgate_n_blocked ) ); ?></span>
 		</div>
-		<div class="botgate-card botgate-stat">
+		<div class="botgate-stat botgate-stat-allowed">
 			<span class="botgate-stat-label"><?php esc_html_e( 'AI bots allowed', 'anilsuwal-botgate' ); ?></span>
 			<span class="botgate-stat-value" id="botgate-count-allowed"><?php echo esc_html( number_format_i18n( $botgate_n_allowed ) ); ?></span>
 		</div>
-		<div class="botgate-card botgate-stat">
+		<div class="botgate-stat botgate-stat-rules">
 			<span class="botgate-stat-label"><?php esc_html_e( 'robots.txt rules', 'anilsuwal-botgate' ); ?></span>
 			<?php if ( $botgate_conflicts ) : ?>
 				<span class="botgate-stat-text is-warning">
@@ -85,10 +85,11 @@ $botgate_signal_values = array(
 				<span class="botgate-stat-text"><?php esc_html_e( 'Active, no conflicts', 'anilsuwal-botgate' ); ?></span>
 			<?php endif; ?>
 		</div>
+		<span class="botgate-ratio" aria-hidden="true"><span class="botgate-ratio-blocked"></span></span>
 	</div>
 
 	<div class="botgate-columns">
-		<div class="botgate-main">
+		<div class="botgate-main botgate-sheet botgate-sheet-numbered">
 			<section class="botgate-card" aria-labelledby="botgate-presets-title">
 				<h2 id="botgate-presets-title"><?php esc_html_e( 'Quick presets', 'anilsuwal-botgate' ); ?></h2>
 				<p class="botgate-muted"><?php esc_html_e( 'Pick a starting point, then fine-tune any bot below.', 'anilsuwal-botgate' ); ?></p>
@@ -148,7 +149,7 @@ $botgate_signal_values = array(
 				</div>
 
 				<div class="botgate-table-wrap">
-					<table class="botgate-table">
+					<table class="botgate-table botgate-bot-table">
 						<thead>
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Bot', 'anilsuwal-botgate' ); ?></th>
@@ -326,9 +327,14 @@ $botgate_signal_values = array(
 					</p>
 				<?php endif; ?>
 			</section>
+
+			<div class="botgate-actions botgate-savebar">
+				<?php submit_button( __( 'Save changes', 'anilsuwal-botgate' ), 'primary botgate-save', 'submit', false ); ?>
+				<span class="botgate-savebar-status" role="status"></span>
+			</div>
 		</div>
 
-		<aside class="botgate-side">
+		<aside class="botgate-side botgate-sheet">
 			<section class="botgate-card" aria-labelledby="botgate-robots-title">
 				<h2 id="botgate-robots-title"><?php esc_html_e( 'robots.txt preview', 'anilsuwal-botgate' ); ?></h2>
 				<p class="botgate-muted"><?php esc_html_e( 'These rules are added to your virtual robots.txt.', 'anilsuwal-botgate' ); ?></p>
@@ -345,8 +351,6 @@ $botgate_signal_values = array(
 					</a>
 				</p>
 			</section>
-
-			<?php submit_button( __( 'Save changes', 'anilsuwal-botgate' ), 'primary botgate-save', 'submit', false ); ?>
 
 			<?php if ( $show_upsell ) : ?>
 				<p class="botgate-small botgate-muted">

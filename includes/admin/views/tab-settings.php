@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 $botgate_history = BotGate_History::get_entries();
 ?>
-<form method="post" action="options.php" class="botgate-form botgate-narrow">
+<form method="post" action="options.php" class="botgate-form botgate-narrow botgate-sheet">
 	<?php settings_fields( BotGate_Admin::GROUP ); ?>
 	<input type="hidden" name="<?php echo esc_attr( BotGate::OPTION ); ?>[_tab]" value="settings">
 
@@ -42,11 +42,22 @@ $botgate_history = BotGate_History::get_entries();
 	do_action( 'botgate_settings_tab_fields', $settings );
 	?>
 
-	<div class="botgate-actions">
+	<div class="botgate-actions botgate-savebar">
 		<?php submit_button( __( 'Save changes', 'anilsuwal-botgate' ), 'primary', 'submit', false ); ?>
-		<a class="botgate-small" href="<?php echo esc_url( BotGate_Admin::tab_url( 'setup' ) ); ?>"><?php esc_html_e( 'Run the setup wizard again', 'anilsuwal-botgate' ); ?></a>
+		<span class="botgate-savebar-status" role="status"></span>
+		<a class="botgate-small botgate-savebar-end" href="<?php echo esc_url( BotGate_Admin::tab_url( 'setup' ) ); ?>"><?php esc_html_e( 'Run the setup wizard again', 'anilsuwal-botgate' ); ?></a>
 	</div>
 </form>
+
+<?php
+/**
+ * Fires after the settings form, for cards with forms of their own (the Pro
+ * add-on's license and settings import / export).
+ *
+ * @param array $settings Settings.
+ */
+do_action( 'botgate_settings_tab_after', $settings );
+?>
 
 <section class="botgate-card botgate-narrow" aria-labelledby="botgate-history-title">
 	<h2 id="botgate-history-title"><?php esc_html_e( 'Recent changes', 'anilsuwal-botgate' ); ?></h2>

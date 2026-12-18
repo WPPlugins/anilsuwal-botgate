@@ -56,6 +56,12 @@
 
 	function markDirty() {
 		dirty = true;
+		// The save bar says so, next to the button that clears it.
+		document.querySelectorAll( '.botgate-savebar-status' ).forEach( function ( status ) {
+			if ( status.textContent !== ( i18n.unsaved || '' ) ) {
+				status.textContent = i18n.unsaved || '';
+			}
+		} );
 	}
 
 	function format( text ) {
@@ -104,6 +110,7 @@
 		var robotsPreview = document.getElementById( 'botgate-robots-preview' );
 		var countBlocked = document.getElementById( 'botgate-count-blocked' );
 		var countAllowed = document.getElementById( 'botgate-count-allowed' );
+		var summary = document.getElementById( 'botgate-summary' );
 		var presetButtons = botsForm.querySelectorAll( '.botgate-preset' );
 		var rows = document.getElementById( 'botgate-bot-rows' );
 		var pathsInput = document.getElementById( 'botgate-paths' );
@@ -267,6 +274,10 @@
 			} );
 			countBlocked.textContent = blocked.toLocaleString();
 			countAllowed.textContent = ( switches.length - blocked ).toLocaleString();
+			if ( summary ) {
+				summary.style.setProperty( '--botgate-blocked', String( blocked ) );
+				summary.style.setProperty( '--botgate-total', String( switches.length ) );
+			}
 			robotsPreview.innerHTML = highlight( buildRobots(), 'robots' );
 			applyFilters();
 		};
@@ -884,6 +895,7 @@
 				step.hidden = i !== index;
 			} );
 			stepCount.textContent = format( i18n.stepOf, index + 1, steps.length );
+			stepCount.style.setProperty( '--botgate-progress', String( ( index + 1 ) / steps.length ) );
 			if ( focus ) {
 				steps[ index ].querySelector( 'h2' ).focus();
 			}

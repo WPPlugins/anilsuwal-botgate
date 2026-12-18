@@ -2,9 +2,9 @@
 Contributors: anilsuwal16
 Tags: ai, robots.txt, llms.txt, crawler, gptbot
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,21 +133,25 @@ Only the pages and categories you select, and only published content that is not
 
 == Changelog ==
 
-= 1.1.0 =
-* Setup wizard on a new install, a Dashboard widget, a history of the last 20 settings changes, and a reset button.
-* AI Bots: search and filter the table, block or allow every bot shown at once, and links to each company's page about its bot.
-* Quick folder rules for media uploads, RSS feeds, search results and the REST API. Folder rules can now match query strings, such as `/*?s=`.
-* A notice when an update adds bots, with how they are set.
-* Test a URL against every bot at once, and check the robots.txt your visitors actually get.
-* Warns when another plugin removes BotGate's rules, or when other rules name the same bots.
-* noai and noimageai tags, and an ai.txt file.
-* llms.txt: section order and headings, posts and pages to leave out, a Categories section, one file per language with Polylang or WPML, and ETag and Last-Modified headers.
-* More WP-CLI commands: `add-bot`, `remove-bot`, `paths`, `signals`, `check-live`, `history` and `reset`.
-* REST API under `/wp-json/botgate/v1/`.
+= 1.2.0 =
+* Redesigned settings screens. Each screen is one page with numbered sections, clearer headings and type, and plain-text previews of robots.txt and llms.txt.
+* The screens follow your admin colour scheme.
+* The save button stays at the bottom of the screen while you scroll, and tells you when you have unsaved changes.
+* AI Bots: the blocked and allowed counts sit on one line, with a bar showing the share of each.
+* AI Bots on a phone: each bot is a compact row with its Allow / Block switch in view, instead of a table that scrolls sideways.
+* Setup wizard: a progress bar for the three steps.
+* New bot purpose, **Other**, for bots that are not for AI training, AI search or user requests. It works in the table filters, when you add a bot, and in `wp botgate add-bot --purpose=other`.
+* For developers: the `botgate_llms_include_post` filter leaves posts out of llms.txt, `BotGate_Llms::get_listed_posts()` returns exactly what llms.txt lists, and the `botgate_settings_tab_after` action adds cards below the Settings form.
+* Fixed: the llms.txt preview now stays in view while you scroll the llms.txt screen.
+* Fixed: in right-to-left languages, the robots.txt and llms.txt previews and folder paths now read left to right.
+* Fixed: long checkbox labels no longer squeeze the checkbox on small screens.
 
 [See changelog for all versions](https://plugins.trac.wordpress.org/browser/anilsuwal-botgate/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Redesigned settings screens that follow your admin colour scheme and work on phones, a save button that stays in view, and a new Other purpose for bots.
 
 = 1.1.0 =
 Adds a setup wizard, bot filters, quick folder rules, a live robots.txt check, noai tags, ai.txt, llms.txt section order and per-language files, a change history, and a REST API.

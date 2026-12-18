@@ -1,5 +1,17 @@
 == Changelog ==
 
+= 1.1.0 =
+* Setup wizard on a new install, a Dashboard widget, a history of the last 20 settings changes, and a reset button.
+* AI Bots: search and filter the table, block or allow every bot shown at once, and links to each company's page about its bot.
+* Quick folder rules for media uploads, RSS feeds, search results and the REST API. Folder rules can now match query strings, such as `/*?s=`.
+* A notice when an update adds bots, with how they are set.
+* Test a URL against every bot at once, and check the robots.txt your visitors actually get.
+* Warns when another plugin removes BotGate's rules, or when other rules name the same bots.
+* noai and noimageai tags, and an ai.txt file.
+* llms.txt: section order and headings, posts and pages to leave out, a Categories section, one file per language with Polylang or WPML, and ETag and Last-Modified headers.
+* More WP-CLI commands: `add-bot`, `remove-bot`, `paths`, `signals`, `check-live`, `history` and `reset`.
+* REST API under `/wp-json/botgate/v1/`.
+
 = 1.0.2 =
 * 16 more AI crawlers, including Claude-SearchBot, Perplexity-User, Amazonbot, DuckAssistBot and MistralAI-User.
 * Add your own bots on the AI Bots screen.

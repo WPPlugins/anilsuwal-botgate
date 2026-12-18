@@ -1,35 +1,67 @@
 /**
- * BotGate admin styles.
- * Design tokens follow section 2.2 of the build specification.
+ * BotGate admin styles: a quiet ledger with serif headings, hairline rules and numbered sections.
+ *
+ * Three type voices: a serif for headings, the system sans for controls, and
+ * monospace for anything a crawler reads (bot names, paths, file previews).
+ * One accent, taken from the user's admin colour scheme. The Pro add-on's
+ * pro-admin.css reuses the tokens below, so keep their names.
  */
 
-.botgate-wrap {
-	--bg-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-	--bg-mono: ui-monospace, Menlo, Consolas, monospace;
-	--bg-accent: #2271b1;
-	--bg-accent-hover: #135e96;
+/* ------------------------------------------------------------------
+ * Tokens
+ * ---------------------------------------------------------------- */
+
+.botgate-wrap,
+.botgate-widget {
+	--bg-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--bg-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+	--bg-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+	/* WordPress defines these per admin colour scheme; the fallbacks are the default scheme. */
+	--bg-accent: var(--wp-admin-theme-color, #2271b1);
+	--bg-accent-hover: var(--wp-admin-theme-color-darker-10, #135e96);
+	--bg-accent-strong: var(--wp-admin-theme-color-darker-20, #0a4b78);
 	--bg-accent-soft: #f0f6fc;
+	--bg-accent-line: #c5d9ed;
+
 	--bg-text: #1d2327;
+	--bg-ink-2: #3c434a;
 	--bg-muted: #50575e;
+	--bg-faint: #646970;
 	--bg-page: #f0f0f1;
 	--bg-card: #fff;
+	--bg-wash: #f6f7f7;
+	--bg-hover: #fafafa;
 	--bg-border: #dcdcde;
-	--bg-radius: 8px;
-	--bg-code-bg: #1d2327;
-	--bg-code-text: #f0f0f1;
-	--bg-code-comment: #a7aaad;
-	--bg-code-hl: #f2a65a;
+	--bg-rule: #ebebec;
+	--bg-radius: 4px;
+	--bg-radius-sm: 3px;
+
+	/* Bot purposes: a small square of colour beside the label. */
+	--bg-purpose-training: #a04c00;
+	--bg-purpose-search: #0a6670;
+	--bg-purpose-user: #50575e;
+	--bg-purpose-other: #6c4ea3;
+
+	/* Kept for the Pro add-on. */
 	--bg-chip-training-bg: #fcf0e3;
 	--bg-chip-training: #8a4b0f;
-	--bg-chip-search-bg: #e7f0f9;
-	--bg-chip-search: #135e96;
+	--bg-chip-search-bg: #e4f2f3;
+	--bg-chip-search: #0a6670;
 	--bg-chip-user-bg: #f0f0f1;
 	--bg-chip-user: #3c434a;
+	--bg-code-bg: #f6f7f7;
+	--bg-code-text: #1d2327;
+	--bg-code-comment: #646970;
+	--bg-code-hl: var(--bg-accent-strong);
+
 	--bg-blocked: #3c434a;
 	--bg-track-off: #8c8f94;
 	--bg-warning: #b45309;
 	--bg-success: #00a32a;
 	--bg-success-text: #007017;
+	--bg-danger: #b32d2e;
+
 	--bg-s1: 4px;
 	--bg-s2: 8px;
 	--bg-s3: 12px;
@@ -37,9 +69,54 @@
 	--bg-s5: 24px;
 	--bg-s6: 32px;
 
-	max-width: 1280px;
+	/* Section padding. Numbered sheets move the start edge out to make room for the numerals. */
+	--bg-card-pad: 28px;
+	--bg-pad-y: 28px;
+	--bg-pad-start: var(--bg-card-pad);
+	--bg-pad-end: var(--bg-card-pad);
+	--bg-hang: 92px;
+
+	--bg-check-h: 36px;
+	--bg-check-indent: 24px;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+	.botgate-wrap,
+	.botgate-widget {
+		--bg-accent-soft: color-mix(in srgb, var(--bg-accent) 6%, #fff);
+		--bg-accent-line: color-mix(in srgb, var(--bg-accent) 35%, #fff);
+	}
+}
+
+/* Scripts the serif does not cover keep the system sans for headings. */
+.botgate-wrap:is(:lang(ar), :lang(fa), :lang(he), :lang(ja), :lang(ko), :lang(zh), :lang(th), :lang(ne), :lang(vi)) {
+	--bg-serif: var(--bg-font);
+}
+
+/* Touch screens: taller rows, and WordPress enlarges checkboxes. */
+@media (max-width: 782px) {
+	.botgate-wrap {
+		--bg-check-h: 44px;
+		--bg-check-indent: 33px;
+	}
+}
+
+@media (max-width: 600px) {
+	.botgate-wrap {
+		--bg-card-pad: 18px;
+		--bg-pad-y: 22px;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * Base
+ * ---------------------------------------------------------------- */
+
+.botgate-wrap {
+	max-width: 1240px;
 	font-family: var(--bg-font);
 	font-size: 14px;
+	line-height: 1.55;
 	color: var(--bg-text);
 }
 
@@ -50,11 +127,27 @@
 }
 
 .botgate-wrap h2 {
-	margin: 0 0 var(--bg-s2);
-	font-size: 16px;
+	margin: 0 0 6px;
+	font-family: var(--bg-serif);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.005em;
+	color: var(--bg-text);
+	text-wrap: balance;
+}
+
+.botgate-wrap h3,
+.botgate-wrap .botgate-subtitle {
+	margin: 0 0 var(--bg-s3);
+	font-family: var(--bg-font);
+	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.4;
-	color: var(--bg-text);
+}
+
+.botgate-wrap p {
+	text-wrap: pretty;
 }
 
 .botgate-muted {
@@ -68,11 +161,22 @@
 
 .botgate-help {
 	margin: var(--bg-s1) 0 0;
+	line-height: 1.5;
 	color: var(--bg-muted);
 }
 
 .botgate-wrap p.botgate-muted {
 	margin: 0 0 var(--bg-s4);
+}
+
+/* A section's lead paragraph sits under its heading at a readable measure. */
+.botgate-card > h2 + p.botgate-muted {
+	max-width: 66ch;
+	margin-bottom: 20px;
+}
+
+.botgate-wrap code {
+	font-family: var(--bg-mono);
 }
 
 .botgate-wrap a:focus,
@@ -82,7 +186,9 @@
 	box-shadow: none;
 }
 
-/* Header */
+/* ------------------------------------------------------------------
+ * Header and tabs
+ * ---------------------------------------------------------------- */
 
 .botgate-header {
 	display: flex;
@@ -90,54 +196,70 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--bg-s3);
-	margin: var(--bg-s4) 0 var(--bg-s4);
+	margin: 22px 0 10px;
 }
 
 .botgate-brand {
 	display: flex;
 	align-items: center;
-	gap: var(--bg-s3);
+	gap: 10px;
 }
 
 .botgate-logo {
 	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 36px;
-	height: 36px;
-	border-radius: 8px;
-	background: var(--bg-accent);
-	color: #fff;
+	color: var(--bg-accent);
+}
+
+.botgate-logo svg {
+	width: 28px;
+	height: 28px;
 }
 
 .botgate-wrap .botgate-header h1 {
 	margin: 0;
 	padding: 0;
-	font-size: 23px;
+	font-family: var(--bg-serif);
+	font-size: 28px;
 	font-weight: 600;
-	line-height: 1.3;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
 }
 
 .botgate-badge {
 	display: inline-block;
-	padding: 2px var(--bg-s2);
-	border-radius: 999px;
-	font-size: 12px;
+	padding: 2px 6px;
+	border-radius: 2px;
+	font-family: var(--bg-font);
+	font-size: 11px;
 	font-weight: 600;
-	line-height: 1.6;
+	line-height: 1.5;
 	vertical-align: middle;
 }
 
+/* Edition and version: a quiet note beside the name, not a pill. */
+.botgate-header .botgate-badge-free {
+	margin-inline-start: 4px;
+	padding: 0 0 0 12px;
+	border-inline-start: 1px solid var(--bg-border);
+	border-radius: 0;
+	background: none;
+	font-family: var(--bg-mono);
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--bg-faint);
+}
+
 .botgate-badge-free {
-	background: #dcdcde;
-	color: #3c434a;
+	background: var(--bg-wash);
+	color: var(--bg-ink-2);
 }
 
 .botgate-badge-pro {
-	background: #fcf0e3;
-	color: #8a4b0f;
-	font-size: 11px;
-	letter-spacing: 0.04em;
+	background: var(--bg-text);
+	color: #fff;
+	font-family: var(--bg-mono);
+	font-size: 10px;
+	letter-spacing: 0.1em;
 }
 
 .botgate-header-actions {
@@ -148,28 +270,22 @@
 }
 
 .botgate-wrap .botgate-upgrade.button {
-	min-height: 36px;
-	display: inline-flex;
-	align-items: center;
-	border-color: var(--bg-accent);
-	color: var(--bg-accent);
+	border-color: var(--bg-text);
+	color: var(--bg-text);
 	background: transparent;
 }
 
 .botgate-wrap .botgate-upgrade.button:hover {
-	border-color: var(--bg-accent-hover);
-	color: var(--bg-accent-hover);
-	background: var(--bg-accent-soft);
+	background: var(--bg-text);
+	color: #fff;
 }
-
-/* Tabs */
 
 .botgate-tabs {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--bg-s1);
+	gap: 0 28px;
+	margin-bottom: 28px;
 	border-bottom: 1px solid var(--bg-border);
-	margin-bottom: var(--bg-s5);
 }
 
 .botgate-tab {
@@ -177,21 +293,24 @@
 	align-items: center;
 	gap: var(--bg-s2);
 	min-height: 44px;
-	padding: 0 var(--bg-s4);
 	margin-bottom: -1px;
-	border-bottom: 3px solid transparent;
+	border-bottom: 2px solid transparent;
 	color: var(--bg-muted);
-	font-weight: 600;
+	font-size: 14px;
+	font-weight: 500;
 	text-decoration: none;
+	transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .botgate-tab:hover {
-	color: var(--bg-accent);
+	border-bottom-color: var(--bg-border);
+	color: var(--bg-text);
 }
 
 .botgate-tab.is-active {
-	border-bottom-color: var(--bg-accent);
+	border-bottom-color: var(--bg-text);
 	color: var(--bg-text);
+	font-weight: 600;
 }
 
 .botgate-wrap .wp-header-end {
@@ -200,8 +319,12 @@
 	border: 0;
 }
 
+/* ------------------------------------------------------------------
+ * Notices
+ * ---------------------------------------------------------------- */
+
 .botgate-wrap .notice {
-	margin: 0 0 var(--bg-s4);
+	margin: 0 0 20px;
 }
 
 .botgate-wrap .notice-success {
@@ -218,64 +341,99 @@
 	list-style: disc;
 }
 
-/* Cards and layout */
+.botgate-notice-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bg-s3);
+}
 
-.botgate-card {
+/* ------------------------------------------------------------------
+ * Sheets and sections
+ *
+ * A card on its own is a sheet with one section. Inside a .botgate-sheet,
+ * cards become sections of one sheet, divided by rules.
+ * ---------------------------------------------------------------- */
+
+.botgate-card,
+.botgate-sheet {
 	background: var(--bg-card);
 	border: 1px solid var(--bg-border);
 	border-radius: var(--bg-radius);
-	padding: 20px;
+}
+
+.botgate-card {
 	margin-bottom: var(--bg-s5);
+	padding-block: var(--bg-pad-y);
+	padding-inline: var(--bg-pad-start) var(--bg-pad-end);
 }
 
-.botgate-summary {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-	gap: var(--bg-s4);
+.botgate-sheet {
 	margin-bottom: var(--bg-s5);
+	container: botgate-sheet / inline-size;
+	counter-reset: botgate-section;
 }
 
-.botgate-summary .botgate-card {
-	margin-bottom: 0;
+.botgate-sheet > .botgate-card {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
 }
 
-.botgate-stat {
-	display: flex;
-	flex-direction: column;
-	gap: var(--bg-s1);
+/* "~", not "+": hooks can print hidden inputs between sections. */
+.botgate-sheet > .botgate-card ~ .botgate-card {
+	border-top: 1px solid var(--bg-border);
 }
 
-.botgate-stat-label {
-	font-size: 13px;
-	color: var(--bg-muted);
+.botgate-sheet > p {
+	margin: 0;
+	padding: 0 var(--bg-pad-end) var(--bg-s4) var(--bg-pad-start);
 }
 
-.botgate-stat-value {
-	font-size: 28px;
-	font-weight: 600;
-	line-height: 1.2;
-	font-variant-numeric: tabular-nums;
+/* Section numbers: above the heading on narrow sheets, hanging in the margin on wide ones. */
+.botgate-sheet-numbered > .botgate-card {
+	position: relative;
+	counter-increment: botgate-section;
 }
 
-.botgate-stat-text {
-	font-size: 16px;
-	font-weight: 600;
-	line-height: 1.5;
+.botgate-sheet-numbered > .botgate-card > h2::before {
+	content: counter(botgate-section, decimal-leading-zero);
+	display: block;
+	margin-bottom: 8px;
+	font-family: var(--bg-mono);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.04em;
+	color: var(--bg-faint);
 }
 
-.botgate-stat-text.is-warning {
-	color: var(--bg-warning);
+@container botgate-sheet (min-width: 640px) {
+	.botgate-sheet-numbered > * {
+		--bg-pad-start: var(--bg-hang);
+	}
+
+	.botgate-sheet-numbered > .botgate-card > h2::before {
+		position: absolute;
+		top: calc(var(--bg-pad-y) + 6px);
+		inset-inline-start: var(--bg-card-pad);
+		margin: 0;
+		font-size: 13px;
+	}
 }
+
+/* Columns */
 
 .botgate-columns {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-	gap: var(--bg-s5);
+	grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+	gap: 28px;
 	align-items: start;
 }
 
 .botgate-columns-even {
-	grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+	grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
 }
 
 .botgate-main,
@@ -283,16 +441,35 @@
 	min-width: 0;
 }
 
+.botgate-side {
+	--bg-card-pad: 24px;
+	--bg-pad-y: 24px;
+	--bg-pad-start: var(--bg-card-pad);
+	--bg-pad-end: var(--bg-card-pad);
+}
+
+@media (max-width: 600px) {
+	.botgate-side {
+		--bg-card-pad: 18px;
+		--bg-pad-y: 22px;
+	}
+}
+
+/* The aside stretches so a sticky card inside it can travel. */
+.botgate-side-sticky {
+	align-self: stretch;
+}
+
 .botgate-sticky {
 	position: sticky;
-	top: 48px;
+	top: 52px;
 }
 
 .botgate-narrow {
-	max-width: 720px;
+	max-width: 760px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
 	.botgate-columns,
 	.botgate-columns-even {
 		grid-template-columns: minmax(0, 1fr);
@@ -303,45 +480,186 @@
 	}
 }
 
-/* Presets */
+/* ------------------------------------------------------------------
+ * Summary: one ledger line with a blocked / allowed ratio bar
+ * ---------------------------------------------------------------- */
+
+.botgate-summary {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+	grid-template-rows: auto auto;
+	margin-bottom: 28px;
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius);
+	background: var(--bg-card);
+}
+
+.botgate-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 20px var(--bg-card-pad) 22px;
+}
+
+.botgate-stat + .botgate-stat {
+	border-inline-start: 1px solid var(--bg-rule);
+}
+
+.botgate-stat-rules {
+	grid-row: 1 / span 2;
+	justify-content: center;
+}
+
+.botgate-stat-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--bg-muted);
+}
+
+.botgate-stat-value {
+	font-size: 40px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.botgate-stat-text {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-family: var(--bg-serif);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.botgate-stat-text::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--bg-success);
+	transform: translateY(-2px);
+}
+
+.botgate-stat-text.is-warning {
+	color: var(--bg-warning);
+}
+
+.botgate-stat-text.is-warning::before {
+	background: var(--bg-warning);
+}
+
+/* Blocked share of all bots, in ink, against the allowed share in the accent. */
+.botgate-ratio {
+	grid-column: 1 / span 2;
+	grid-row: 2;
+	align-self: end;
+	display: block;
+	height: 3px;
+	border-end-start-radius: var(--bg-radius);
+	background: var(--bg-accent);
+	overflow: hidden;
+}
+
+.botgate-ratio-blocked {
+	display: block;
+	width: calc(var(--botgate-blocked, 0) / max(var(--botgate-total, 1), 1) * 100%);
+	height: 100%;
+	background: var(--bg-blocked);
+	transition: width 0.2s ease;
+}
+
+@media (max-width: 600px) {
+	.botgate-summary {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-rows: auto auto auto;
+	}
+
+	.botgate-stat-rules {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		border-top: 1px solid var(--bg-rule);
+	}
+
+	.botgate-stat + .botgate-stat-rules {
+		border-inline-start: 0;
+	}
+
+	.botgate-ratio {
+		border-end-start-radius: 0;
+	}
+
+	.botgate-stat-value {
+		font-size: 32px;
+	}
+
+	.botgate-stat-text {
+		font-size: 17px;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * Presets: one segmented control
+ * ---------------------------------------------------------------- */
 
 .botgate-presets {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-	gap: var(--bg-s3);
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 1px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius);
+	background: var(--bg-border);
+	overflow: hidden;
 }
 
 .botgate-preset {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: var(--bg-s1);
 	min-height: 44px;
-	padding: var(--bg-s4);
-	border: 1px solid var(--bg-border);
-	border-radius: var(--bg-radius);
+	margin: 0;
+	padding: 18px 18px 20px;
+	border: 0;
+	border-radius: 0;
 	background: var(--bg-card);
 	color: var(--bg-text);
 	font: inherit;
 	text-align: start;
 	cursor: pointer;
+	transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .botgate-preset:hover {
-	border-color: var(--bg-accent);
+	background: var(--bg-hover);
+}
+
+.botgate-wrap .botgate-preset:focus-visible {
+	outline-offset: -2px;
 }
 
 .botgate-preset[aria-pressed="true"] {
-	border: 2px solid var(--bg-accent);
-	padding: calc(var(--bg-s4) - 1px);
 	background: var(--bg-accent-soft);
+	box-shadow: inset 0 3px 0 var(--bg-accent);
+}
+
+.botgate-preset[aria-pressed="true"] .botgate-preset-title {
+	color: var(--bg-accent-strong);
 }
 
 .botgate-preset-title {
 	font-weight: 600;
+	line-height: 1.4;
 }
 
 .botgate-preset-desc {
 	font-size: 13px;
+	line-height: 1.45;
 	color: var(--bg-muted);
 }
 
@@ -349,18 +667,52 @@
 	margin: var(--bg-s3) 0 0;
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--bg-accent-hover);
+	color: var(--bg-accent-strong);
 }
 
 .botgate-custom-note[hidden] {
 	display: none;
 }
 
-/* Bot table */
+/* ------------------------------------------------------------------
+ * Bot table: filters, bulk actions, rows, purposes, switch
+ * ---------------------------------------------------------------- */
+
+.botgate-filters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--bg-s3);
+	margin-top: 18px;
+}
+
+.botgate-filters .botgate-field {
+	margin-bottom: 0;
+}
+
+.botgate-bulk {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--bg-s2);
+	margin: var(--bg-s4) 0;
+}
+
+.botgate-bulk .botgate-help {
+	margin: 0;
+	margin-inline-end: auto;
+	font-variant-numeric: tabular-nums;
+}
 
 .botgate-table-wrap {
 	overflow-x: auto;
-	margin: 0 -20px -20px;
+	margin-inline: calc(-1 * var(--bg-pad-start)) calc(-1 * var(--bg-pad-end));
+}
+
+.botgate-table-wrap:last-child {
+	margin-bottom: calc(-1 * var(--bg-pad-y));
+	border-end-start-radius: var(--bg-radius);
+	border-end-end-radius: var(--bg-radius);
 }
 
 .botgate-table {
@@ -371,73 +723,167 @@
 
 .botgate-table th,
 .botgate-table td {
-	padding: var(--bg-s2) 20px;
-	border-top: 1px solid var(--bg-border);
+	padding: 4px var(--bg-s3);
+	border-top: 1px solid var(--bg-rule);
 	text-align: start;
 	vertical-align: middle;
 }
 
+.botgate-table tr > :first-child {
+	padding-inline-start: var(--bg-pad-start);
+}
+
+.botgate-table tr > :last-child {
+	padding-inline-end: var(--bg-pad-end);
+}
+
 .botgate-table thead th {
-	font-size: 13px;
+	padding-top: 10px;
+	padding-bottom: 8px;
+	border-top: 1px solid var(--bg-border);
+	font-size: 11px;
 	font-weight: 600;
-	color: var(--bg-muted);
+	line-height: 1.3;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--bg-faint);
+}
+
+.botgate-table tbody tr {
+	transition: background-color 0.1s ease;
+}
+
+.botgate-table tbody tr:hover {
+	background: var(--bg-hover);
 }
 
 .botgate-table .botgate-col-access {
 	text-align: end;
 }
 
-.botgate-bot-name .botgate-remove-bot {
-	display: block;
-	margin-top: var(--bg-s1);
-	font-size: 12px;
-	font-weight: 400;
-}
-
 .botgate-bot-name code {
 	padding: 0;
 	background: none;
-	font-family: var(--bg-mono);
 	font-size: 13px;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--bg-text);
 	white-space: nowrap;
 }
 
+.botgate-bot-table tbody td:nth-child(2) {
+	color: var(--bg-ink-2);
+}
+
+/* "About" and "Remove" sit on the bot's line, quiet until hovered. */
+.botgate-bot-name .botgate-bot-docs,
+.botgate-bot-name .botgate-remove-bot {
+	margin-inline-start: 10px;
+	font-size: 12px;
+	font-weight: 400;
+	vertical-align: 1px;
+}
+
+.botgate-bot-name .botgate-bot-docs {
+	color: var(--bg-faint);
+	text-decoration: none;
+}
+
+.botgate-bot-name .botgate-bot-docs::after {
+	content: "\2197";
+	content: "\2197" / "";
+	margin-inline-start: 2px;
+}
+
+.botgate-bot-name .botgate-bot-docs:hover {
+	color: var(--bg-accent);
+	text-decoration: underline;
+}
+
+.botgate-wrap .botgate-bot-name .botgate-remove-bot {
+	color: var(--bg-danger);
+}
+
 .botgate-chip {
-	display: inline-block;
-	padding: 2px var(--bg-s2);
-	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 1px 7px;
+	border-radius: var(--bg-radius-sm);
+	font-family: var(--bg-font);
 	font-size: 12px;
 	font-weight: 600;
+	line-height: 1.6;
 	white-space: nowrap;
 }
 
+.botgate-chip-training,
+.botgate-chip-search,
+.botgate-chip-user,
+.botgate-chip-other {
+	padding: 0;
+	background: none;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.botgate-chip-training::before,
+.botgate-chip-search::before,
+.botgate-chip-user::before,
+.botgate-chip-other::before {
+	content: "";
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 1px;
+	background: currentColor;
+}
+
 .botgate-chip-training {
-	background: var(--bg-chip-training-bg);
-	color: var(--bg-chip-training);
+	color: var(--bg-purpose-training);
 }
 
 .botgate-chip-search {
-	background: var(--bg-chip-search-bg);
-	color: var(--bg-chip-search);
+	color: var(--bg-purpose-search);
 }
 
 .botgate-chip-user {
-	background: var(--bg-chip-user-bg);
-	color: var(--bg-chip-user);
+	color: var(--bg-purpose-user);
 }
 
-/* Switch */
+.botgate-chip-other {
+	color: var(--bg-purpose-other);
+}
+
+.botgate-chip-new {
+	margin-inline-start: var(--bg-s2);
+	padding: 0 5px;
+	border: 1px solid var(--bg-accent-line);
+	border-radius: 2px;
+	background: none;
+	color: var(--bg-accent-strong);
+	font-family: var(--bg-mono);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	vertical-align: 1px;
+}
+
+.botgate-table-wrap + .botgate-no-match {
+	margin: var(--bg-s5) 0;
+	text-align: center;
+}
+
+/* Switch: square-shouldered, with the state spelled out beside it. */
 
 .botgate-switch {
 	display: inline-flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: var(--bg-s2);
+	gap: 10px;
 	min-width: 44px;
 	min-height: 44px;
-	padding: 0 var(--bg-s1);
+	padding: 0 2px;
 	border: 0;
 	background: none;
 	font: inherit;
@@ -448,35 +894,45 @@
 	min-width: 56px;
 	text-align: end;
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--bg-muted);
 }
 
 .botgate-switch[aria-checked="true"] .botgate-switch-label {
-	color: var(--bg-accent);
+	color: var(--bg-accent-strong);
+	font-weight: 600;
 }
 
 .botgate-switch-track {
 	position: relative;
-	width: 36px;
-	height: 20px;
-	border-radius: 999px;
+	width: 34px;
+	height: 18px;
+	border-radius: 4px;
 	background: var(--bg-track-off);
 	transition: background-color 0.15s ease;
+}
+
+.botgate-switch:hover .botgate-switch-track {
+	background: #787c82;
 }
 
 .botgate-switch[aria-checked="true"] .botgate-switch-track {
 	background: var(--bg-accent);
 }
 
+.botgate-switch[aria-checked="true"]:hover .botgate-switch-track {
+	background: var(--bg-accent-hover);
+}
+
 .botgate-switch-thumb {
 	position: absolute;
 	top: 2px;
 	inset-inline-start: 2px;
-	width: 16px;
-	height: 16px;
-	border-radius: 50%;
+	width: 14px;
+	height: 14px;
+	border-radius: 2px;
 	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
 	transition: transform 0.15s ease;
 }
 
@@ -488,199 +944,75 @@
 	transform: translateX(-16px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.botgate-switch-track,
-	.botgate-switch-thumb {
-		transition: none;
+/*
+ * Bot table on small screens: each bot becomes a card, so the access switch
+ * stays in view instead of scrolling off to the side.
+ */
+@media (max-width: 782px) {
+	.botgate-bot-table {
+		min-width: 0;
+	}
+
+	.botgate-bot-table thead {
+		display: none;
+	}
+
+	.botgate-bot-table tbody,
+	.botgate-bot-table tbody th,
+	.botgate-bot-table tbody td {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+
+	.botgate-bot-table tbody tr {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas:
+			"name name access"
+			"company purpose access";
+		align-items: center;
+		gap: 2px var(--bg-s3);
+		padding: var(--bg-s2) var(--bg-pad-end) var(--bg-s2) var(--bg-pad-start);
+		border-top: 1px solid var(--bg-rule);
+	}
+
+	.botgate-bot-table tbody tr[hidden] {
+		display: none;
+	}
+
+	.botgate-bot-table tbody tr > :first-child,
+	.botgate-bot-table tbody tr > :last-child {
+		padding: 0;
+	}
+
+	.botgate-bot-table .botgate-bot-name {
+		grid-area: name;
+	}
+
+	.botgate-bot-table tbody td:nth-child(2) {
+		grid-area: company;
+		font-size: 13px;
+		color: var(--bg-muted);
+	}
+
+	.botgate-bot-table tbody td:nth-child(3) {
+		grid-area: purpose;
+	}
+
+	.botgate-bot-table .botgate-col-access {
+		grid-area: access;
 	}
 }
 
-/* Code panel */
-
-.botgate-code {
-	max-height: 420px;
-	overflow: auto;
-	margin: 0;
-	padding: var(--bg-s4);
-	border-radius: 6px;
-	background: var(--bg-code-bg);
-	color: var(--bg-code-text);
-	font-family: var(--bg-mono);
-	font-size: 13px;
-	line-height: 1.6;
-	white-space: pre-wrap;
-	word-break: break-word;
-}
-
-.botgate-code[aria-busy="true"] {
-	opacity: 0.7;
-}
-
-.botgate-code-comment {
-	color: var(--bg-code-comment);
-}
-
-.botgate-code-hl {
-	color: var(--bg-code-hl);
-}
-
-.botgate-side .botgate-save.button {
-	width: 100%;
-	min-height: 44px;
-	justify-content: center;
-	font-size: 14px;
-}
-
-.botgate-side .botgate-small {
-	margin: var(--bg-s3) 0 0;
-}
-
-/* Forms */
-
-.botgate-wrap .button {
-	min-height: 36px;
-	display: inline-flex;
-	align-items: center;
-	gap: var(--bg-s1);
-}
-
-.botgate-field {
-	margin-bottom: var(--bg-s4);
-}
-
-.botgate-field label {
-	display: block;
-	margin-bottom: var(--bg-s1);
-	font-weight: 600;
-}
-
-.botgate-field input[type="text"],
-.botgate-field input[type="url"],
-.botgate-field textarea,
-.botgate-field select {
-	width: 100%;
-	max-width: none;
-}
-
-.botgate-field textarea {
-	font-family: var(--bg-mono);
-}
-
-.botgate-field #botgate-llms-desc {
-	font-family: inherit;
-}
-
-.botgate-help .botgate-counter {
-	float: inline-end;
-	font-variant-numeric: tabular-nums;
-}
-
-.botgate-counter.is-over {
-	color: var(--bg-warning);
-	font-weight: 600;
-}
-
-.botgate-fieldset {
-	margin: 0 0 var(--bg-s4);
-	padding: 0;
-	border: 0;
-}
-
-.botgate-fieldset legend {
-	margin-bottom: var(--bg-s2);
-	padding: 0;
-	font-weight: 600;
-}
-
-.botgate-checklist {
-	max-height: 280px;
-	overflow-y: auto;
-	padding: var(--bg-s1) var(--bg-s3);
-	border: 1px solid var(--bg-border);
-	border-radius: 6px;
-}
-
-.botgate-check {
-	display: flex;
-	align-items: center;
-	gap: var(--bg-s2);
-	min-height: 44px;
-}
-
-.botgate-check input[type="checkbox"] {
-	margin: 0;
-}
-
-.botgate-divider {
-	margin: var(--bg-s4) 0;
-	border: 0;
-	border-top: 1px solid var(--bg-border);
-}
-
-.botgate-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--bg-s4);
-	margin-bottom: var(--bg-s5);
-}
-
-/* llms.txt status */
-
-.botgate-status {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--bg-s4);
-}
-
-.botgate-status h2 {
-	display: flex;
-	align-items: center;
-	gap: var(--bg-s2);
-}
-
-.botgate-wrap .botgate-status p.botgate-muted {
-	margin: 0;
-}
-
-.botgate-dot {
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-	background: var(--bg-success);
-}
-
-/* Pro teaser */
-
-.botgate-pro-card h2 {
-	display: flex;
-	align-items: center;
-	gap: var(--bg-s2);
-}
-
-.botgate-list {
-	margin: 0 0 var(--bg-s4);
-	margin-inline-start: 1.25em;
-	list-style: disc;
-}
-
-.botgate-list li {
-	margin-bottom: var(--bg-s2);
-}
-
-/* Add a bot */
+/* Add a bot: the crawler section's footer. */
 
 .botgate-add-bot {
-	margin-top: var(--bg-s4);
-	padding-top: var(--bg-s4);
+	margin-inline: calc(-1 * var(--bg-pad-start)) calc(-1 * var(--bg-pad-end));
+	margin-bottom: calc(-1 * var(--bg-pad-y));
+	padding: 20px var(--bg-pad-end) var(--bg-pad-y) var(--bg-pad-start);
 	border-top: 1px solid var(--bg-border);
-}
-
-.botgate-wrap .botgate-subtitle {
-	margin: 0 0 var(--bg-s3);
-	font-size: 14px;
+	background: var(--bg-wash);
 }
 
 .botgate-add-bot-fields {
@@ -699,7 +1031,127 @@
 	margin-top: var(--bg-s2);
 }
 
-/* AI usage signals */
+/* ------------------------------------------------------------------
+ * Forms
+ * ---------------------------------------------------------------- */
+
+.botgate-wrap .button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bg-s1);
+	min-height: 36px;
+}
+
+.botgate-field {
+	margin-bottom: 18px;
+}
+
+.botgate-field label,
+.botgate-fieldset legend {
+	display: block;
+	margin-bottom: 6px;
+	padding: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--bg-text);
+}
+
+.botgate-field input[type="text"],
+.botgate-field input[type="url"],
+.botgate-field input[type="search"],
+.botgate-field textarea,
+.botgate-field select {
+	width: 100%;
+	max-width: none;
+}
+
+.botgate-field textarea {
+	font-family: var(--bg-mono);
+	font-size: 13px;
+}
+
+.botgate-field #botgate-llms-desc,
+.botgate-field #botgate-setup-desc {
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.botgate-help .botgate-counter {
+	float: inline-end;
+	font-variant-numeric: tabular-nums;
+}
+
+.botgate-counter.is-over {
+	color: var(--bg-warning);
+	font-weight: 600;
+}
+
+.botgate-fieldset {
+	margin: 0 0 var(--bg-s4);
+	padding: 0;
+	border: 0;
+}
+
+.botgate-check {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s2);
+	min-height: var(--bg-check-h);
+}
+
+.botgate-check input[type="checkbox"] {
+	flex: none;
+	margin: 0;
+}
+
+/* A checkbox that switches a feature on reads as the feature's name. */
+.botgate-card > .botgate-check:has(+ .botgate-help) > span {
+	font-weight: 600;
+}
+
+/* Help under a checkbox lines up with its label, and so do the options that depend on it. */
+.botgate-wrap .botgate-check + .botgate-help {
+	margin-top: calc((20px - var(--bg-check-h)) / 2 + 2px);
+	margin-bottom: var(--bg-s2);
+	padding-inline-start: var(--bg-check-indent);
+}
+
+.botgate-wrap .botgate-check + .botgate-help + .botgate-signals,
+.botgate-wrap .botgate-check + .botgate-help + .botgate-field,
+.botgate-wrap .botgate-check + .botgate-help + .botgate-fieldset {
+	margin-top: var(--bg-s3);
+	padding-inline-start: var(--bg-check-indent);
+}
+
+.botgate-checklist {
+	max-height: 296px;
+	overflow-y: auto;
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius-sm);
+}
+
+.botgate-checklist .botgate-check {
+	min-height: 40px;
+	padding: 0 var(--bg-s3);
+}
+
+.botgate-checklist .botgate-check + .botgate-check {
+	border-top: 1px solid var(--bg-rule);
+}
+
+.botgate-checklist .botgate-check:hover {
+	background: var(--bg-hover);
+}
+
+.botgate-checklist + .botgate-check {
+	margin-top: var(--bg-s1);
+}
+
+.botgate-divider {
+	margin: var(--bg-s5) 0;
+	border: 0;
+	border-top: 1px solid var(--bg-rule);
+}
 
 .botgate-signals {
 	display: grid;
@@ -716,7 +1168,88 @@
 	margin-top: var(--bg-s4);
 }
 
-/* robots.txt preview actions and tester */
+/* Quick folder rules and ai.txt types */
+
+.botgate-quick {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	column-gap: var(--bg-s4);
+}
+
+.botgate-quick .botgate-check {
+	align-items: flex-start;
+	padding: 8px 0;
+}
+
+.botgate-quick .botgate-check input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.botgate-quick .botgate-check span {
+	min-width: 0;
+}
+
+.botgate-quick-paths {
+	display: block;
+	margin-top: 2px;
+	padding: 0;
+	background: none;
+	font-size: 12px;
+	color: var(--bg-faint);
+	overflow-wrap: anywhere;
+}
+
+.botgate-aitxt-types {
+	margin-top: var(--bg-s3);
+}
+
+/* ------------------------------------------------------------------
+ * File previews: plain paper, not a terminal
+ * ---------------------------------------------------------------- */
+
+.botgate-code {
+	max-height: 440px;
+	overflow: auto;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--bg-rule);
+	border-radius: var(--bg-radius-sm);
+	background: var(--bg-code-bg);
+	color: var(--bg-code-text);
+	font-family: var(--bg-mono);
+	font-size: 12.5px;
+	line-height: 1.7;
+	white-space: pre-wrap;
+	word-break: break-word;
+	tab-size: 4;
+	/* Machine-read files run left to right in every language. */
+	direction: ltr;
+	text-align: left;
+}
+
+.botgate-quick-paths,
+.botgate-test-rule {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+/* Paths and URLs per line: each line takes its own direction. */
+.botgate-field textarea {
+	unicode-bidi: plaintext;
+}
+
+.botgate-code[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.botgate-code-comment {
+	color: var(--bg-code-comment);
+}
+
+.botgate-code-hl {
+	color: var(--bg-code-hl);
+	font-weight: 600;
+}
 
 .botgate-code-actions {
 	display: flex;
@@ -726,9 +1259,11 @@
 	margin-top: var(--bg-s3);
 }
 
-.botgate-tester {
-	margin-top: var(--bg-s5);
+.botgate-side .botgate-small {
+	margin: var(--bg-s3) 0 0;
 }
+
+/* URL tester */
 
 .botgate-test-result {
 	margin: var(--bg-s3) 0 0;
@@ -739,106 +1274,15 @@
 	display: none;
 }
 
-.botgate-test-result.is-allowed {
+.botgate-test-result.is-allowed,
+.botgate-test-table .is-allowed {
 	color: var(--bg-success-text);
 }
 
-.botgate-test-result.is-blocked {
+.botgate-test-result.is-blocked,
+.botgate-test-table .is-blocked {
 	color: var(--bg-warning);
 }
-
-/* Notices */
-
-.botgate-notice-actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: var(--bg-s3);
-}
-
-.botgate-help.is-warning {
-	color: var(--bg-warning);
-	font-weight: 600;
-}
-
-/* Bot table: filters, bulk actions, docs links */
-
-.botgate-filters {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: var(--bg-s3);
-}
-
-.botgate-filters .botgate-field {
-	margin-bottom: 0;
-}
-
-.botgate-field input[type="search"] {
-	width: 100%;
-}
-
-.botgate-bulk {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: flex-end;
-	gap: var(--bg-s2);
-	margin: var(--bg-s3) 0;
-}
-
-.botgate-bulk .botgate-help {
-	margin: 0 auto 0 0;
-}
-
-.rtl .botgate-bulk .botgate-help {
-	margin: 0 0 0 auto;
-}
-
-.botgate-table-wrap + .botgate-no-match {
-	margin: var(--bg-s5) 0 0;
-	text-align: center;
-}
-
-.botgate-bot-name .botgate-bot-docs {
-	display: block;
-	margin-top: var(--bg-s1);
-	font-size: 12px;
-	font-weight: 400;
-}
-
-.botgate-chip-new {
-	margin-inline-start: var(--bg-s1);
-	background: var(--bg-accent-soft);
-	color: var(--bg-accent-hover);
-}
-
-/* Quick folder rules and ai.txt types */
-
-.botgate-quick {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-	column-gap: var(--bg-s4);
-}
-
-.botgate-quick .botgate-check span {
-	min-width: 0;
-}
-
-.botgate-quick-paths {
-	display: block;
-	padding: 0;
-	background: none;
-	font-family: var(--bg-mono);
-	font-size: 12px;
-	color: var(--bg-muted);
-	overflow-wrap: anywhere;
-}
-
-.botgate-aitxt-types {
-	margin-top: var(--bg-s3);
-}
-
-/* URL tester: every bot */
 
 .botgate-test-table table {
 	width: 100%;
@@ -849,15 +1293,18 @@
 
 .botgate-test-table th,
 .botgate-test-table td {
-	padding: var(--bg-s1) 0;
-	border-top: 1px solid var(--bg-border);
+	padding: 6px 0;
+	border-top: 1px solid var(--bg-rule);
 	text-align: start;
 	vertical-align: top;
 }
 
 .botgate-test-table thead th {
-	color: var(--bg-muted);
+	font-size: 11px;
 	font-weight: 600;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--bg-faint);
 }
 
 .botgate-test-table tbody th {
@@ -869,14 +1316,6 @@
 .botgate-test-table td {
 	padding-inline-start: var(--bg-s2);
 	font-weight: 600;
-}
-
-.botgate-test-table .is-allowed {
-	color: var(--bg-success-text);
-}
-
-.botgate-test-table .is-blocked {
-	color: var(--bg-warning);
 }
 
 .botgate-test-rule {
@@ -900,8 +1339,8 @@
 .botgate-live-item {
 	margin-bottom: var(--bg-s2);
 	padding: var(--bg-s2) var(--bg-s3);
-	border-inline-start: 4px solid var(--bg-border);
-	background: var(--bg-page);
+	border-inline-start: 3px solid var(--bg-border);
+	background: var(--bg-wash);
 }
 
 .botgate-live-item p {
@@ -923,6 +1362,7 @@
 .botgate-live-item .botgate-code {
 	margin-top: var(--bg-s2);
 	padding: var(--bg-s2);
+	background: var(--bg-card);
 	font-size: 12px;
 }
 
@@ -930,13 +1370,109 @@
 	overflow-wrap: anywhere;
 }
 
-/* llms.txt section order */
+/* ------------------------------------------------------------------
+ * Actions and the save bar
+ * ---------------------------------------------------------------- */
+
+.botgate-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--bg-s3) var(--bg-s4);
+	margin-bottom: var(--bg-s5);
+}
+
+/* The sheet's footer, which stays at the bottom of the screen while the form scrolls. */
+.botgate-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+}
+
+.botgate-sheet > .botgate-savebar {
+	margin: 0;
+	padding: 14px var(--bg-pad-end) 14px var(--bg-pad-start);
+	border-top: 1px solid var(--bg-border);
+	border-end-start-radius: var(--bg-radius);
+	border-end-end-radius: var(--bg-radius);
+	background: var(--bg-card);
+}
+
+.botgate-savebar .button-primary {
+	min-width: 132px;
+	justify-content: center;
+}
+
+.botgate-savebar-end {
+	margin-inline-start: auto;
+}
+
+.botgate-savebar-status {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--bg-s2);
+	font-size: 13px;
+	color: var(--bg-muted);
+}
+
+.botgate-savebar-status:empty {
+	display: none;
+}
+
+.botgate-savebar-status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--bg-warning);
+}
+
+/* Keep fields that get keyboard focus clear of the save bar. */
+html:has(.botgate-savebar) {
+	scroll-padding-bottom: 96px;
+}
+
+/* ------------------------------------------------------------------
+ * llms.txt
+ * ---------------------------------------------------------------- */
+
+.botgate-card.botgate-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--bg-s3) var(--bg-s5);
+	padding-block: 18px;
+}
+
+.botgate-wrap .botgate-status h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 2px;
+	font-family: var(--bg-font);
+	font-size: 15px;
+}
+
+.botgate-wrap .botgate-status p.botgate-muted {
+	margin: 0;
+	font-size: 13px;
+}
+
+.botgate-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--bg-success);
+	box-shadow: 0 0 0 4px rgba(0, 163, 42, 0.14);
+}
 
 .botgate-sections {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	counter-reset: botgate-section;
+	counter-reset: botgate-llms-section;
 }
 
 .botgate-section {
@@ -946,12 +1482,12 @@
 	gap: var(--bg-s2) var(--bg-s3);
 	margin: 0;
 	padding: var(--bg-s2) 0;
-	border-top: 1px solid var(--bg-border);
-	counter-increment: botgate-section;
+	border-top: 1px solid var(--bg-rule);
+	counter-increment: botgate-llms-section;
 }
 
 .botgate-section:last-child {
-	border-bottom: 1px solid var(--bg-border);
+	border-bottom: 1px solid var(--bg-rule);
 }
 
 .botgate-section-name {
@@ -960,9 +1496,14 @@
 }
 
 .botgate-section-name::before {
-	content: counter(botgate-section) ". ";
-	color: var(--bg-muted);
-	font-variant-numeric: tabular-nums;
+	content: counter(botgate-llms-section) ".";
+	display: inline-block;
+	min-width: 2ch;
+	margin-inline-end: 6px;
+	font-family: var(--bg-mono);
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--bg-faint);
 }
 
 .botgate-section-title {
@@ -991,18 +1532,24 @@
 	}
 }
 
-/* Settings: history and reset */
+/* ------------------------------------------------------------------
+ * Settings: history, reset, Pro
+ * ---------------------------------------------------------------- */
 
 .botgate-history {
 	min-width: 520px;
 }
 
-.botgate-history td {
+.botgate-wrap .botgate-history td {
+	padding-top: 10px;
+	padding-bottom: 10px;
 	vertical-align: top;
 }
 
 .botgate-history time {
+	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
+	color: var(--bg-muted);
 }
 
 .botgate-history-changes {
@@ -1016,8 +1563,8 @@
 }
 
 .botgate-wrap .botgate-button-danger.button {
-	border-color: #b32d2e;
-	color: #b32d2e;
+	border-color: var(--bg-danger);
+	color: var(--bg-danger);
 }
 
 .botgate-wrap .botgate-button-danger.button:hover,
@@ -1027,21 +1574,66 @@
 	color: #8a2424;
 }
 
-/* Setup wizard */
+.botgate-pro-card h2 {
+	display: flex;
+	align-items: center;
+	gap: var(--bg-s2);
+}
+
+.botgate-list {
+	margin: 0 0 var(--bg-s4);
+	margin-inline-start: 1.25em;
+	list-style: disc;
+}
+
+.botgate-list li {
+	margin-bottom: var(--bg-s2);
+}
+
+/* ------------------------------------------------------------------
+ * Setup wizard
+ * ---------------------------------------------------------------- */
 
 .botgate-wrap .botgate-setup-title {
-	margin: 0 0 var(--bg-s5);
-	font-size: 20px;
+	margin: var(--bg-s2) 0 var(--bg-s5);
+	font-size: 28px;
+	letter-spacing: -0.01em;
 }
 
 .botgate-step-count {
-	margin: 0 0 var(--bg-s3);
-	font-weight: 600;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: 320px;
+	margin: 0 0 var(--bg-s5);
+	font-family: var(--bg-mono);
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--bg-muted);
 }
 
 .botgate-step-count:empty {
 	display: none;
+}
+
+/* Three segments; admin.js sets --botgate-progress (0 to 1) on each step. */
+.botgate-step-count::after {
+	content: "";
+	height: 3px;
+	background: linear-gradient(var(--bg-accent), var(--bg-accent)) 0 0 / calc(var(--botgate-progress, 0) * 100%) 100% no-repeat var(--bg-border);
+	-webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 3 - 4px), transparent calc(100% / 3 - 4px) calc(100% / 3));
+	mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 3 - 4px), transparent calc(100% / 3 - 4px) calc(100% / 3));
+	transition: background-size 0.2s ease;
+}
+
+.rtl .botgate-step-count::after {
+	background-position: 100% 0;
+}
+
+.botgate-wrap .botgate-step h2 {
+	font-size: 23px;
 }
 
 .botgate-step h2:focus {
@@ -1054,32 +1646,31 @@
 
 .botgate-step .botgate-presets {
 	margin: 0 0 var(--bg-s4);
-	padding: 0;
-	border: 0;
 }
 
 .botgate-preset-choice {
-	position: relative;
-	padding-inline-start: calc(var(--bg-s4) + 24px);
+	padding-inline-start: calc(18px + 26px);
 }
 
 .botgate-preset-choice input[type="radio"] {
 	position: absolute;
-	top: calc(var(--bg-s4) + 2px);
-	inset-inline-start: var(--bg-s4);
+	top: 21px;
+	inset-inline-start: 18px;
 	margin: 0;
 }
 
 .botgate-preset-choice:has(input:checked) {
-	border: 2px solid var(--bg-accent);
-	padding: calc(var(--bg-s4) - 1px);
-	padding-inline-start: calc(var(--bg-s4) + 23px);
 	background: var(--bg-accent-soft);
+	box-shadow: inset 0 3px 0 var(--bg-accent);
+}
+
+.botgate-preset-choice:has(input:checked) .botgate-preset-title {
+	color: var(--bg-accent-strong);
 }
 
 .botgate-preset-choice:has(input:focus-visible) {
 	outline: 2px solid var(--bg-accent);
-	outline-offset: 2px;
+	outline-offset: -2px;
 }
 
 .botgate-step-actions {
@@ -1087,7 +1678,9 @@
 	flex-wrap: wrap;
 	justify-content: flex-end;
 	gap: var(--bg-s2);
-	margin-top: var(--bg-s4);
+	margin-top: var(--bg-s5);
+	padding-top: var(--bg-s4);
+	border-top: 1px solid var(--bg-rule);
 }
 
 .botgate-step:last-of-type .botgate-step-actions,
@@ -1104,33 +1697,42 @@
 	display: inline-flex;
 }
 
-/* Dashboard widget: outside .botgate-wrap, so it uses WordPress admin colours directly. */
+/* ------------------------------------------------------------------
+ * Dashboard widget (outside .botgate-wrap)
+ * ---------------------------------------------------------------- */
 
 .botgate-widget-stats {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 12px;
-	margin-bottom: 4px;
+	margin-bottom: var(--bg-s3);
+	border: 1px solid var(--bg-border);
+	border-radius: var(--bg-radius);
 }
 
 .botgate-widget-stats p {
 	display: flex;
 	flex-direction: column;
+	gap: 4px;
 	margin: 0;
-	padding: 12px;
-	border: 1px solid #dcdcde;
-	border-radius: 6px;
+	padding: 12px 14px;
+}
+
+.botgate-widget-stats p + p {
+	border-inline-start: 1px solid var(--bg-rule);
 }
 
 .botgate-widget-value {
-	font-size: 24px;
-	font-weight: 600;
-	line-height: 1.2;
+	font-size: 28px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.02em;
 	font-variant-numeric: tabular-nums;
+	color: var(--bg-text);
 }
 
 .botgate-widget-label {
-	color: #50575e;
+	font-size: 12px;
+	color: var(--bg-muted);
 }
 
 .botgate-widget-list {
@@ -1143,12 +1745,12 @@
 	justify-content: space-between;
 	gap: 4px 12px;
 	margin: 0;
-	padding: 6px 0;
-	border-top: 1px solid #f0f0f1;
+	padding: 7px 0;
+	border-top: 1px solid var(--bg-rule);
 }
 
 .botgate-widget .botgate-widget-warning {
-	color: #b45309;
+	color: var(--bg-warning);
 	font-weight: 600;
 }
 
@@ -1159,6 +1761,22 @@
 .botgate-widget-pro {
 	margin: 12px 0 0;
 	padding-top: 12px;
-	border-top: 1px solid #f0f0f1;
-	color: #50575e;
+	border-top: 1px solid var(--bg-rule);
+	color: var(--bg-muted);
+}
+
+/* ------------------------------------------------------------------
+ * Motion
+ * ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.botgate-tab,
+	.botgate-preset,
+	.botgate-table tbody tr,
+	.botgate-switch-track,
+	.botgate-switch-thumb,
+	.botgate-ratio-blocked,
+	.botgate-step-count::after {
+		transition: none;
+	}
 }
